@@ -53,7 +53,7 @@ class HarnessTests(unittest.TestCase):
             item = row["Exp Code"]
             attempted.append(item)
             state = "response_format_error" if item == "5" and attempted.count(item) == 1 else "scored"
-            return {"item_id": item, "status": state}
+            return {"item_id": item, "status": state, "model": _model}
 
         with patch.object(full, "evaluate", side_effect=evaluate):
             self.assertEqual(full.run_provider("openai", items, "mock", path), 1)
@@ -61,6 +61,40 @@ class HarnessTests(unittest.TestCase):
             self.assertEqual(sum(r["status"] == "scored" for r in first), 11)
             self.assertEqual(full.run_provider("openai", items, "mock", path), 0)
         self.assertEqual(attempted[12:], ["5"])
+
+    def test_resume_retries_wrong_model_record_and_preserves_history(self):
+        expected = full.STUDY_MODELS["openai"]
+        items = [({"Exp Code": str(i)}, []) for i in range(2)]
+        path = self.path / "results.jsonl"
+        wrong = {"item_id": "0", "status": "scored", "model": "unexpected-model"}
+        valid = {"item_id": "1", "status": "invalid_answer", "model": expected}
+        path.write_text("".join(json.dumps(r) + "\n" for r in (wrong, valid)))
+        corrected = {**wrong, "model": expected}
+        with patch.object(full, "evaluate", return_value=corrected) as evaluate:
+            self.assertEqual(full.run_provider("openai", items, "mock", path), 0)
+        evaluate.assert_called_once_with(expected, "mock", *items[0], "openai")
+        rows = [json.loads(line) for line in path.read_text().splitlines()]
+        self.assertEqual(rows[:2], [wrong, valid])
+        self.assertEqual(rows[2]["model"], expected)
+
+    def test_new_wrong_model_responses_stop_scheduling_and_stay_unresolved(self):
+        items = [({"Exp Code": str(i)}, []) for i in range(12)]
+        path = self.path / "results.jsonl"
+
+        def evaluate(_model, _key, row, _human, _provider):
+            return {"item_id": row["Exp Code"], "status": "scored",
+                    "model": "unexpected-model", "answer": "yes", "correct": True}
+
+        with patch.object(full, "evaluate", side_effect=evaluate) as calls:
+            self.assertEqual(full.run_provider("openai", items, "mock", path), len(items))
+        self.assertEqual(calls.call_count, full.WORKERS)
+        rows = [json.loads(line) for line in path.read_text().splitlines()]
+        self.assertEqual(len(rows), full.WORKERS)
+        for row in rows:
+            self.assertEqual(row["status"], "model_mismatch")
+            self.assertEqual(row["attempt_status"], "scored")
+            self.assertEqual(row["model"], "unexpected-model")
+            self.assertEqual(row["answer"], "yes")
 
     def test_rolling_pool_persists_and_refills_before_slow_call_finishes(self):
         items = [({"Exp Code": str(i)}, []) for i in range(14)]
@@ -82,7 +116,7 @@ class HarnessTests(unittest.TestCase):
                 advanced.set()
             with guard:
                 active -= 1
-            return {"item_id": item, "status": "scored"}
+            return {"item_id": item, "status": "scored", "model": _model}
 
         with patch.object(full, "evaluate", side_effect=evaluate):
             worker = threading.Thread(target=full.run_provider,
@@ -104,7 +138,7 @@ class HarnessTests(unittest.TestCase):
         def evaluate(_model, _key, row, _human, provider):
             if provider == "gemini":
                 return {"item_id": row["Exp Code"], "status": "http_error", "quota_exhausted": True}
-            return {"item_id": row["Exp Code"], "status": "scored"}
+            return {"item_id": row["Exp Code"], "status": "scored", "model": _model}
 
         with (patch.object(full, "pinned_rows", side_effect=[rows, trials]),
               patch.object(full, "load_credentials", return_value={k: "mock" for k, _ in full.MODELS.values()}),
@@ -132,6 +166,47 @@ class HarnessTests(unittest.TestCase):
                           io.BytesIO(b'{"error":{"code":"insufficient_quota"}}'))
         with patch("humanbench.runner.urlopen", side_effect=error):
             self.assertTrue(evaluate_case("openai", "mock", "key", "prompt", {})["quota_exhausted"])
+
+    def test_failed_or_malformed_provider_responses_stay_retryable(self):
+        cases = [
+            ("openai", {"status": "failed", "error": {"code": "server_error"}}),
+            ("openai", {"status": "in_progress"}),
+            ("gemini", {}),
+            ("gemini", {"candidates": [{"finishReason": "OTHER"}]}),
+            ("gemini", {"candidates": [{"content": {"parts": [{"text": "yes"}]}}]}),
+        ]
+        for provider, payload in cases:
+            with self.subTest(provider=provider, payload=payload):
+                body = io.BytesIO(json.dumps(payload).encode())
+                with patch("humanbench.runner.urlopen", return_value=body):
+                    result = evaluate_case(provider, "mock", "key", "prompt", {"gold": "yes"})
+                self.assertEqual(result["status"], "response_format_error")
+                self.assertNotIn(result["status"], full.TERMINAL)
+
+    def test_gemini_explicit_block_and_completed_answer_still_classify(self):
+        cases = [
+            ({"promptFeedback": {"blockReason": "SAFETY"}}, "invalid_answer"),
+            ({"candidates": [{"finishReason": "STOP", "content": {"parts": [{"text": "yes"}]}}]},
+             "scored"),
+        ]
+        for payload, status in cases:
+            with self.subTest(status=status):
+                body = io.BytesIO(json.dumps({**payload, "modelVersion": "gemini-4-carbon"}).encode())
+                with patch("humanbench.runner.urlopen", return_value=body):
+                    result = evaluate_case("gemini", "gemini-4-carbon", "key", "prompt", {"gold": "yes"})
+                self.assertEqual(result["status"], status)
+
+    def test_report_rejects_model_manifest_copied_under_another_name(self):
+        source = self.path / "source"
+        source.mkdir()
+        output = self.path / "output"
+        for name in ["full-protocol.json", *(model + ".jsonl" for model in report.MODELS)]:
+            (source / name).write_bytes((ROOT / "results" / name).read_bytes())
+        wrong_model = (source / "claude-fable-5-2.jsonl").read_bytes()
+        (source / "gpt-6.2-astra.jsonl").write_bytes(wrong_model)
+        with self.assertRaisesRegex(ValueError, "gpt-6.2-astra, item .* recorded model 'claude-fable-5-2'"):
+            report.build_report(source, output)
+        self.assertFalse(output.exists())
 
     def test_weighted_accuracy_and_frozen_release(self):
         self.assertEqual(report.weighted_accuracy([

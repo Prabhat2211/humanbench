@@ -16,6 +16,7 @@ STUDY_MODELS = {**{provider: model for provider, (_, model) in MODELS.items()},
                 "openai": "gpt-6.2-astra"}
 SCORING_VERSION = "binary-v1"
 TERMINAL = {"scored", "invalid_answer"}
+MODEL_MISMATCH = "model_mismatch"
 WORKERS = 6
 LEGACY_FIELDS = {"prompt", "output_token_cap", "effort", "dataset_blobs"}
 LEGACY_DIGEST = "94338012adcda642706ccd21fd7d6d8dc28593f3aef655e1c5d56ed64772eca1"
@@ -66,11 +67,18 @@ def validate_protocol(path):
     return True
 
 
+def classify_model(result, expected_model):
+    if result["status"] in TERMINAL and result.get("model") != expected_model:
+        return {**result, "status": MODEL_MISMATCH, "attempt_status": result["status"]}
+    return result
+
+
 def run_provider(provider, inputs, credential, path):
     model = STUDY_MODELS[provider]
     if path.exists():
         with path.open() as stream:
-            previous = {row["item_id"]: row for line in stream if (row := json.loads(line))}
+            previous = {row["item_id"]: classify_model(row, model)
+                        for line in stream if (row := json.loads(line))}
     else:
         previous = {}
     expected = {row["Exp Code"] for row, _ in inputs}
@@ -82,7 +90,7 @@ def run_provider(provider, inputs, credential, path):
     def call(pair):
         result = evaluate(model, credential, *pair, provider)
         result["timestamp"] = datetime.now(timezone.utc).isoformat()
-        return result
+        return classify_model(result, model)
 
     if credential:
         with path.open("a", buffering=1) as stream, ThreadPoolExecutor(max_workers=WORKERS) as pool:
@@ -96,7 +104,12 @@ def run_provider(provider, inputs, credential, path):
                     stream.flush()
                     os.fsync(stream.fileno())
                     previous[result["item_id"]] = result
-                    stopped |= result.get("quota_exhausted", False) or result.get("http_status") in {401, 403}
+                    if result["status"] == MODEL_MISMATCH and not stopped:
+                        print(f"{model}: provider returned {result.get('model')!r}. "
+                              "Draining in-flight requests.", file=sys.stderr, flush=True)
+                    stopped |= (result["status"] == MODEL_MISMATCH
+                                or result.get("quota_exhausted", False)
+                                or result.get("http_status") in {401, 403})
                 if not stopped:
                     for _, pair in zip(range(WORKERS - len(active)), pending):
                         active.add(pool.submit(call, pair))

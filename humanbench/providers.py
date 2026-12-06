@@ -62,17 +62,32 @@ def build_request(provider, model, credential, prompt=PROMPT):
 
 def unpack(provider, data):
     if provider == "openai":
+        status = data["status"]
+        if status not in ("completed", "incomplete"):
+            raise ValueError("OpenAI returned a nonterminal or failed response")
         blocks = [part for item in data.get("output", [])
                   if item["type"] == "message" for part in item["content"]]
         answer = "".join(part["text"] for part in blocks if part["type"] == "output_text")
-        return data.get("model"), answer, data.get("usage"), data["status"] == "completed", (data.get("incomplete_details") or {}).get("reason") or data.get("status")
+        reason = (data.get("incomplete_details") or {}).get("reason") or status
+        return data.get("model"), answer, data.get("usage"), status == "completed", reason
     if provider == "anthropic":
+        reason = data["stop_reason"]
+        if not isinstance(reason, str) or not reason:
+            raise ValueError("Anthropic did not provide a stop reason")
         answer = "".join(part["text"] for part in data["content"] if part["type"] == "text")
-        return data.get("model"), answer, data.get("usage"), data["stop_reason"] == "end_turn", data.get("stop_reason")
-    candidate = next(iter(data.get("candidates", [])), {})
-    parts = candidate.get("content", {}).get("parts", [])
+        return data.get("model"), answer, data.get("usage"), reason == "end_turn", reason
+
+    candidate = next(iter(data.get("candidates") or []), None)
+    if candidate is None:
+        reason = (data.get("promptFeedback") or {}).get("blockReason")
+        parts = []
+    else:
+        reason = candidate.get("finishReason")
+        parts = candidate.get("content", {}).get("parts", [])
+    if not isinstance(reason, str) or not reason or reason.endswith("_UNSPECIFIED") or reason == "OTHER":
+        raise ValueError("Gemini did not provide a recognized completion or block reason")
     answer = "".join(part.get("text", "") for part in parts if not part.get("thought"))
-    return data.get("modelVersion"), answer, data.get("usageMetadata"), candidate.get("finishReason") == "STOP", candidate.get("finishReason")
+    return data.get("modelVersion"), answer, data.get("usageMetadata"), reason == "STOP", reason
 
 
 def check(provider, entries):
@@ -103,7 +118,7 @@ def check(provider, entries):
     except (URLError, OSError) as error:
         reason = getattr(error, "reason", error)
         return {**result, "status": "connection_error", "error_type": type(reason).__name__}
-    except (KeyError, ValueError, TypeError):
+    except (KeyError, ValueError, TypeError, AttributeError):
         return {**result, "status": "response_format_error"}
 
     passed = complete and answer.strip().casefold().removesuffix(".") == "yes"

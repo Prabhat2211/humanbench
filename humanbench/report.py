@@ -42,6 +42,8 @@ def validate_manifest(model, content, reference):
             raise ValueError(f"{model}, item {item}: baseline does not match other manifests")
         if row.get("status") not in ("scored", "invalid_answer"):
             raise ValueError(f"{model}, item {item}: unresolved result")
+        if row.get("model") != model:
+            raise ValueError(f"{model}, item {item}: recorded model {row.get('model')!r} does not match manifest")
         if row["status"] == "scored":
             answer = row.get("answer")
             if answer not in ("yes", "no") or row.get("correct") is not (answer == gold):

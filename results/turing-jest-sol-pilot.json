@@ -1,0 +1,824 @@
+{
+  "protocol": "humanbench-turing-jest-pilot-v1",
+  "timestamp_utc": "2026-12-06T10:33:22.967388+00:00",
+  "dataset_blobs": {
+    "data/raw/coulson_stimuli.csv": "35ef8e69a3a7b79fe4c33837c1f37c8fc3b8e226",
+    "data/processed/human_data/comprehension_cleaned_final.csv": "19b110804832390f44cf540215c61e5b6cc5b6b8"
+  },
+  "requested_model": "gpt-6.2-sol",
+  "reasoning_effort": "low",
+  "max_output_tokens": 256,
+  "prompt_template": "Read the statement and the proposed implication. Does the statement imply the proposed implication? Answer only yes or no.\n\nStatement: {sentence}\nProposed implication: {probe}",
+  "results": [
+    {
+      "item_id": "2038",
+      "condition": "joke",
+      "gold": "yes",
+      "human_trials": 20,
+      "human_correct": 11,
+      "status": "scored",
+      "model": "gpt-6.2-sol",
+      "usage": {
+        "input_tokens": 68,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 5,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 73
+      },
+      "answer": "no",
+      "correct": false
+    },
+    {
+      "item_id": "1057",
+      "condition": "joke",
+      "gold": "yes",
+      "human_trials": 19,
+      "human_correct": 19,
+      "status": "scored",
+      "model": "gpt-6.2-sol",
+      "usage": {
+        "input_tokens": 54,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 5,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 59
+      },
+      "answer": "yes",
+      "correct": true
+    },
+    {
+      "item_id": "2140",
+      "condition": "joke",
+      "gold": "yes",
+      "human_trials": 20,
+      "human_correct": 20,
+      "status": "scored",
+      "model": "gpt-6.2-sol",
+      "usage": {
+        "input_tokens": 60,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 5,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 65
+      },
+      "answer": "yes",
+      "correct": true
+    },
+    {
+      "item_id": "2151",
+      "condition": "joke",
+      "gold": "yes",
+      "human_trials": 20,
+      "human_correct": 17,
+      "status": "scored",
+      "model": "gpt-6.2-sol",
+      "usage": {
+        "input_tokens": 57,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 5,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 62
+      },
+      "answer": "yes",
+      "correct": true
+    },
+    {
+      "item_id": "1101",
+      "condition": "joke",
+      "gold": "yes",
+      "human_trials": 19,
+      "human_correct": 18,
+      "status": "scored",
+      "model": "gpt-6.2-sol",
+      "usage": {
+        "input_tokens": 68,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 5,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 73
+      },
+      "answer": "yes",
+      "correct": true
+    },
+    {
+      "item_id": "2027",
+      "condition": "joke",
+      "gold": "no",
+      "human_trials": 19,
+      "human_correct": 18,
+      "status": "scored",
+      "model": "gpt-6.2-sol",
+      "usage": {
+        "input_tokens": 61,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 5,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 66
+      },
+      "answer": "no",
+      "correct": true
+    },
+    {
+      "item_id": "2153",
+      "condition": "joke",
+      "gold": "no",
+      "human_trials": 19,
+      "human_correct": 19,
+      "status": "scored",
+      "model": "gpt-6.2-sol",
+      "usage": {
+        "input_tokens": 59,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 5,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 64
+      },
+      "answer": "no",
+      "correct": true
+    },
+    {
+      "item_id": "1021",
+      "condition": "joke",
+      "gold": "no",
+      "human_trials": 19,
+      "human_correct": 12,
+      "status": "scored",
+      "model": "gpt-6.2-sol",
+      "usage": {
+        "input_tokens": 58,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 5,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 63
+      },
+      "answer": "no",
+      "correct": true
+    },
+    {
+      "item_id": "1098",
+      "condition": "joke",
+      "gold": "no",
+      "human_trials": 20,
+      "human_correct": 20,
+      "status": "scored",
+      "model": "gpt-6.2-sol",
+      "usage": {
+        "input_tokens": 63,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 5,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 68
+      },
+      "answer": "no",
+      "correct": true
+    },
+    {
+      "item_id": "1157",
+      "condition": "joke",
+      "gold": "no",
+      "human_trials": 19,
+      "human_correct": 4,
+      "status": "scored",
+      "model": "gpt-6.2-sol",
+      "usage": {
+        "input_tokens": 57,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 5,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 62
+      },
+      "answer": "no",
+      "correct": true
+    },
+    {
+      "item_id": "3021",
+      "condition": "straight",
+      "gold": "yes",
+      "human_trials": 18,
+      "human_correct": 16,
+      "status": "scored",
+      "model": "gpt-6.2-sol",
+      "usage": {
+        "input_tokens": 56,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 5,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 61
+      },
+      "answer": "yes",
+      "correct": true
+    },
+    {
+      "item_id": "3067",
+      "condition": "straight",
+      "gold": "yes",
+      "human_trials": 20,
+      "human_correct": 20,
+      "status": "scored",
+      "model": "gpt-6.2-sol",
+      "usage": {
+        "input_tokens": 53,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 5,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 58
+      },
+      "answer": "yes",
+      "correct": true
+    },
+    {
+      "item_id": "3096",
+      "condition": "straight",
+      "gold": "yes",
+      "human_trials": 19,
+      "human_correct": 19,
+      "status": "scored",
+      "model": "gpt-6.2-sol",
+      "usage": {
+        "input_tokens": 60,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 5,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 65
+      },
+      "answer": "yes",
+      "correct": true
+    },
+    {
+      "item_id": "4056",
+      "condition": "straight",
+      "gold": "yes",
+      "human_trials": 19,
+      "human_correct": 18,
+      "status": "scored",
+      "model": "gpt-6.2-sol",
+      "usage": {
+        "input_tokens": 65,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 5,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 70
+      },
+      "answer": "yes",
+      "correct": true
+    },
+    {
+      "item_id": "4105",
+      "condition": "straight",
+      "gold": "yes",
+      "human_trials": 21,
+      "human_correct": 19,
+      "status": "scored",
+      "model": "gpt-6.2-sol",
+      "usage": {
+        "input_tokens": 60,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 5,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 65
+      },
+      "answer": "yes",
+      "correct": true
+    },
+    {
+      "item_id": "4044",
+      "condition": "straight",
+      "gold": "no",
+      "human_trials": 20,
+      "human_correct": 19,
+      "status": "scored",
+      "model": "gpt-6.2-sol",
+      "usage": {
+        "input_tokens": 64,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 6,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 70
+      },
+      "answer": "no",
+      "correct": true
+    },
+    {
+      "item_id": "4086",
+      "condition": "straight",
+      "gold": "no",
+      "human_trials": 19,
+      "human_correct": 17,
+      "status": "scored",
+      "model": "gpt-6.2-sol",
+      "usage": {
+        "input_tokens": 59,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 5,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 64
+      },
+      "answer": "no",
+      "correct": true
+    },
+    {
+      "item_id": "4079",
+      "condition": "straight",
+      "gold": "no",
+      "human_trials": 18,
+      "human_correct": 16,
+      "status": "scored",
+      "model": "gpt-6.2-sol",
+      "usage": {
+        "input_tokens": 59,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 5,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 64
+      },
+      "answer": "no",
+      "correct": true
+    },
+    {
+      "item_id": "4027",
+      "condition": "straight",
+      "gold": "no",
+      "human_trials": 18,
+      "human_correct": 18,
+      "status": "scored",
+      "model": "gpt-6.2-sol",
+      "usage": {
+        "input_tokens": 62,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 5,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 67
+      },
+      "answer": "no",
+      "correct": true
+    },
+    {
+      "item_id": "3094",
+      "condition": "straight",
+      "gold": "no",
+      "human_trials": 19,
+      "human_correct": 16,
+      "status": "scored",
+      "model": "gpt-6.2-sol",
+      "usage": {
+        "input_tokens": 54,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 5,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 59
+      },
+      "answer": "no",
+      "correct": true
+    },
+    {
+      "item_id": "6027",
+      "condition": "expected",
+      "gold": "yes",
+      "human_trials": 40,
+      "human_correct": 36,
+      "status": "scored",
+      "model": "gpt-6.2-sol",
+      "usage": {
+        "input_tokens": 48,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 5,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 53
+      },
+      "answer": "yes",
+      "correct": true
+    },
+    {
+      "item_id": "5070",
+      "condition": "expected",
+      "gold": "yes",
+      "human_trials": 40,
+      "human_correct": 39,
+      "status": "scored",
+      "model": "gpt-6.2-sol",
+      "usage": {
+        "input_tokens": 61,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 5,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 66
+      },
+      "answer": "yes",
+      "correct": true
+    },
+    {
+      "item_id": "6019",
+      "condition": "expected",
+      "gold": "yes",
+      "human_trials": 37,
+      "human_correct": 37,
+      "status": "scored",
+      "model": "gpt-6.2-sol",
+      "usage": {
+        "input_tokens": 49,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 6,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 55
+      },
+      "answer": "yes",
+      "correct": true
+    },
+    {
+      "item_id": "5005",
+      "condition": "expected",
+      "gold": "yes",
+      "human_trials": 37,
+      "human_correct": 35,
+      "status": "scored",
+      "model": "gpt-6.2-sol",
+      "usage": {
+        "input_tokens": 51,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 5,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 56
+      },
+      "answer": "no",
+      "correct": false
+    },
+    {
+      "item_id": "6023",
+      "condition": "expected",
+      "gold": "yes",
+      "human_trials": 37,
+      "human_correct": 20,
+      "status": "scored",
+      "model": "gpt-6.2-sol",
+      "usage": {
+        "input_tokens": 52,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 5,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 57
+      },
+      "answer": "no",
+      "correct": false
+    },
+    {
+      "item_id": "5065",
+      "condition": "expected",
+      "gold": "no",
+      "human_trials": 40,
+      "human_correct": 39,
+      "status": "scored",
+      "model": "gpt-6.2-sol",
+      "usage": {
+        "input_tokens": 62,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 6,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 68
+      },
+      "answer": "no",
+      "correct": true
+    },
+    {
+      "item_id": "6075",
+      "condition": "expected",
+      "gold": "no",
+      "human_trials": 40,
+      "human_correct": 39,
+      "status": "scored",
+      "model": "gpt-6.2-sol",
+      "usage": {
+        "input_tokens": 52,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 5,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 57
+      },
+      "answer": "no",
+      "correct": true
+    },
+    {
+      "item_id": "5042",
+      "condition": "expected",
+      "gold": "no",
+      "human_trials": 37,
+      "human_correct": 36,
+      "status": "scored",
+      "model": "gpt-6.2-sol",
+      "usage": {
+        "input_tokens": 51,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 6,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 57
+      },
+      "answer": "no",
+      "correct": true
+    },
+    {
+      "item_id": "5038",
+      "condition": "expected",
+      "gold": "no",
+      "human_trials": 40,
+      "human_correct": 39,
+      "status": "scored",
+      "model": "gpt-6.2-sol",
+      "usage": {
+        "input_tokens": 60,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 5,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 65
+      },
+      "answer": "no",
+      "correct": true
+    },
+    {
+      "item_id": "5010",
+      "condition": "expected",
+      "gold": "no",
+      "human_trials": 40,
+      "human_correct": 39,
+      "status": "scored",
+      "model": "gpt-6.2-sol",
+      "usage": {
+        "input_tokens": 48,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 5,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 53
+      },
+      "answer": "no",
+      "correct": true
+    }
+  ]
+}

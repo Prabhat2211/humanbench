@@ -1,0 +1,9 @@
+{
+  "prompt": "Read the statement and the proposed implication. Does the statement imply the proposed implication? Answer only yes or no.\n\nStatement: {sentence}\nProposed implication: {probe}",
+  "output_token_cap": 256,
+  "effort": "low",
+  "dataset_blobs": {
+    "data/processed/human_data/comprehension_cleaned_final.csv": "19b110804832390f44cf540215c61e5b6cc5b6b8",
+    "data/raw/coulson_stimuli.csv": "35ef8e69a3a7b79fe4c33837c1f37c8fc3b8e226"
+  }
+}

@@ -65,14 +65,14 @@ def unpack(provider, data):
         blocks = [part for item in data.get("output", [])
                   if item["type"] == "message" for part in item["content"]]
         answer = "".join(part["text"] for part in blocks if part["type"] == "output_text")
-        return data.get("model"), answer, data.get("usage"), data.get("status") == "completed"
+        return data.get("model"), answer, data.get("usage"), data["status"] == "completed", (data.get("incomplete_details") or {}).get("reason") or data.get("status")
     if provider == "anthropic":
         answer = "".join(part["text"] for part in data["content"] if part["type"] == "text")
-        return data.get("model"), answer, data.get("usage"), data.get("stop_reason") == "end_turn"
+        return data.get("model"), answer, data.get("usage"), data["stop_reason"] == "end_turn", data.get("stop_reason")
     candidate = next(iter(data.get("candidates", [])), {})
     parts = candidate.get("content", {}).get("parts", [])
     answer = "".join(part.get("text", "") for part in parts if not part.get("thought"))
-    return data.get("modelVersion"), answer, data.get("usageMetadata"), candidate.get("finishReason") == "STOP"
+    return data.get("modelVersion"), answer, data.get("usageMetadata"), candidate.get("finishReason") == "STOP", candidate.get("finishReason")
 
 
 def check(provider, entries):
@@ -84,7 +84,7 @@ def check(provider, entries):
     try:
         with urlopen(build_request(provider, model, credential), timeout=25) as response:
             data = json.load(response)
-        version, answer, usage, complete = unpack(provider, data)
+        version, answer, usage, complete, _ = unpack(provider, data)
     except HTTPError as error:
         result.update(status="http_error", http_status=error.code)
         try:

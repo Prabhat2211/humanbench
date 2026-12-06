@@ -1,0 +1,23 @@
+name: Offline harness CI
+
+on:
+  pull_request:
+  push:
+    branches-ignore:
+      - humanbench-pages
+
+permissions:
+  contents: read
+
+jobs:
+  unittest:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.10', '3.14']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -B -m unittest discover -v

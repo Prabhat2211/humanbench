@@ -50,7 +50,13 @@ def main():
     if args.command != "run":
         sys.argv = [f"humanbench {args.command}", *sys.argv[2:]]
         if args.command in ("full", "report"):
-            argparse.ArgumentParser(prog=sys.argv[0], description=commands[args.command].__doc__).parse_args()
+            command = argparse.ArgumentParser(prog=sys.argv[0], description=commands[args.command].__doc__)
+            command.add_argument("--results", type=Path, default=Path("results"))
+            if args.command == "report":
+                command.add_argument("--output", type=Path, default=report.OUT)
+                options = command.parse_args()
+                return report.main(options.results, options.output)
+            return full.main(command.parse_args().results)
         return commands[args.command].main()
     run = argparse.ArgumentParser(prog="humanbench run")
     run.add_argument("dataset", type=Path)

@@ -1,53 +1,145 @@
 """Run and resume the 400-item, three-provider Turing Jest comparison."""
+import hashlib
 import json
 import os
+import sys
 from collections import Counter, defaultdict
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 
 from .turing_jest import (HUMAN, STIMULI, MODELS, PROMPT, OUTPUT_LIMIT,
-                                  evaluate, item_key, load_credentials, pinned_rows)
+                         evaluate, item_key, load_credentials, pinned_rows)
 
-def main():
-    Path("results").mkdir(exist_ok=True)
-    rows = pinned_rows(STIMULI)
-    humans = defaultdict(list)
-    for trial in pinned_rows(HUMAN):
-        if trial['StimType'] != 'catch':
-            humans[item_key(trial['Sentence'], trial['ComprehensionQuestion'])].append(int(trial['Match']))
-    assert len(rows) == 400 and len({r['Exp Code'] for r in rows}) == 400
-    inputs = [(r, humans[item_key(r['Sentence'], r['Answer'])]) for r in rows]
-    assert all(h for _, h in inputs) and sum(len(h) for _, h in inputs) == 9480
-    keys = load_credentials(Path('.env'))
-    def run(provider):
-        key, model = MODELS[provider]
-        if provider == 'openai':
-            model = 'gpt-6.2-astra'
-        credential = keys.get(key) or os.environ[key]
-        path = Path('results') / (model + '.jsonl')
-        previous = [json.loads(line) for line in path.read_text().splitlines()] if path.exists() else []
-        done = {r['item_id'] for r in previous if r['status'] in ('scored', 'invalid_answer')}
-        pending = [(row, h) for row,h in inputs if row['Exp Code'] not in done]
-        def call(pair):
-            result = evaluate(model, credential, *pair, provider)
-            result['timestamp'] = datetime.now(timezone.utc).isoformat()
-            return result
-        with path.open('a', buffering=1) as stream:
-            for offset in range(0,len(pending),12):
-                chunk = pending[offset:offset+12]
-                with ThreadPoolExecutor(max_workers=6) as pool:
-                    results = list(pool.map(call,chunk))
-                for result in results:
-                    stream.write(json.dumps(result)+'\n')
-                statuses = Counter(r['status'] for r in results)
-                if all(r['status'] == 'http_error' for r in results):
-                    print(provider, statuses, flush=True)
-                    break
-    protocol = dict(prompt=PROMPT, output_token_cap=OUTPUT_LIMIT, effort="low", dataset_blobs=dict([HUMAN,STIMULI]))
-    Path('results/full-protocol.json').write_text(json.dumps(protocol,indent=2))
-    with ThreadPoolExecutor(max_workers=3) as pool:
-        list(pool.map(run, MODELS))
+STUDY_MODELS = {**{provider: model for provider, (_, model) in MODELS.items()},
+                "openai": "gpt-6.2-astra"}
+SCORING_VERSION = "binary-v1"
+TERMINAL = {"scored", "invalid_answer"}
+WORKERS = 6
+LEGACY_FIELDS = {"prompt", "output_token_cap", "effort", "dataset_blobs"}
+LEGACY_DIGEST = "94338012adcda642706ccd21fd7d6d8dc28593f3aef655e1c5d56ed64772eca1"
+LEGACY_MODELS = {"openai": "gpt-6.2-astra", "anthropic": "claude-fable-5-2",
+                 "gemini": "gemini-4-carbon"}
 
-if __name__ == '__main__':
-    main()
+
+@contextmanager
+def run_lock(directory):
+    # A directory lock leaves no stale lock file after a crash.
+    import fcntl
+
+    fd = os.open(directory, os.O_RDONLY)
+    try:
+        try:
+            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError as error:
+            raise ValueError(f"Another process is writing {directory}") from error
+        yield
+    finally:
+        os.close(fd)
+
+
+def protocol():
+    return dict(prompt=PROMPT, output_token_cap=OUTPUT_LIMIT, effort="low",
+                dataset_blobs=dict([HUMAN, STIMULI]), models=STUDY_MODELS,
+                scoring_version=SCORING_VERSION)
+
+
+def validate_protocol(path):
+    expected = protocol()
+    if not path.exists():
+        if any(path.parent.glob("*.jsonl")):
+            raise ValueError(f"Missing protocol for existing results in {path.parent}")
+        return False
+
+    saved = json.loads(path.read_text())
+    if not isinstance(saved, dict):
+        raise ValueError(f"Invalid saved protocol in {path}")
+    digest = hashlib.sha256(json.dumps(saved, sort_keys=True).encode()).hexdigest()
+    if saved.keys() == LEGACY_FIELDS and digest == LEGACY_DIGEST:
+        saved.update(models=LEGACY_MODELS, scoring_version="binary-v1")
+    changed = [field for field in sorted(expected.keys() | saved.keys())
+               if expected.get(field) != saved.get(field) or field not in expected or field not in saved]
+    if changed:
+        raise ValueError(f"Cannot resume {path.parent}. Changed protocol fields: "
+                         f"{', '.join(changed)}. Use a fresh output directory.")
+    return True
+
+
+def run_provider(provider, inputs, credential, path):
+    model = STUDY_MODELS[provider]
+    if path.exists():
+        with path.open() as stream:
+            previous = {row["item_id"]: row for line in stream if (row := json.loads(line))}
+    else:
+        previous = {}
+    expected = {row["Exp Code"] for row, _ in inputs}
+    if previous.keys() - expected:
+        raise ValueError(f"{model}: saved results contain unknown items")
+    pending = iter((row, human) for row, human in inputs
+                   if previous.get(row["Exp Code"], {}).get("status") not in TERMINAL)
+
+    def call(pair):
+        result = evaluate(model, credential, *pair, provider)
+        result["timestamp"] = datetime.now(timezone.utc).isoformat()
+        return result
+
+    if credential:
+        with path.open("a", buffering=1) as stream, ThreadPoolExecutor(max_workers=WORKERS) as pool:
+            active = {pool.submit(call, pair) for _, pair in zip(range(WORKERS), pending)}
+            stopped = False
+            while active:
+                completed, active = wait(active, return_when=FIRST_COMPLETED)
+                for future in completed:
+                    result = future.result()
+                    stream.write(json.dumps(result) + "\n")
+                    stream.flush()
+                    os.fsync(stream.fileno())
+                    previous[result["item_id"]] = result
+                    stopped |= result.get("quota_exhausted", False) or result.get("http_status") in {401, 403}
+                if not stopped:
+                    for _, pair in zip(range(WORKERS - len(active)), pending):
+                        active.add(pool.submit(call, pair))
+    statuses = Counter(r["status"] for r in previous.values())
+    unresolved = len(expected) - sum(statuses[s] for s in TERMINAL)
+    reason = " (missing API key)" if unresolved and not credential else ""
+    print(f"{model}: {statuses['scored']} scored, {statuses['invalid_answer']} invalid, "
+          f"{unresolved} unresolved{reason}", flush=True)
+    return unresolved
+
+
+def main(directory=Path("results")):
+    try:
+        directory.mkdir(parents=True, exist_ok=True)
+        with run_lock(directory):
+            manifest = directory / "full-protocol.json"
+            exists = validate_protocol(manifest)
+            rows = pinned_rows(STIMULI)
+            humans = defaultdict(list)
+            for trial in pinned_rows(HUMAN):
+                if trial["StimType"] != "catch":
+                    humans[item_key(trial["Sentence"], trial["ComprehensionQuestion"])].append(int(trial["Match"]))
+            inputs = [(row, humans[item_key(row["Sentence"], row["Answer"])]) for row in rows]
+            if (len(rows) != 400 or len({r["Exp Code"] for r in rows}) != 400
+                    or not all(h for _, h in inputs) or sum(len(h) for _, h in inputs) != 9480):
+                raise ValueError("Unexpected Turing Jest item or human trial counts")
+            if not exists:
+                temporary = manifest.with_suffix(".tmp")
+                temporary.write_text(json.dumps(protocol(), indent=2) + "\n")
+                temporary.replace(manifest)
+            keys = load_credentials(Path(".env"))
+
+            def run(provider):
+                key = MODELS[provider][0]
+                return run_provider(provider, inputs, keys.get(key) or os.environ.get(key),
+                                    directory / (STUDY_MODELS[provider] + ".jsonl"))
+
+            with ThreadPoolExecutor(max_workers=len(STUDY_MODELS)) as pool:
+                return int(sum(pool.map(run, STUDY_MODELS)) > 0)
+    except (OSError, ValueError) as error:
+        print(f"Full study: {error}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

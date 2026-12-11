@@ -2,7 +2,6 @@
 import csv
 import html
 import json
-import random
 import sys
 from collections import Counter
 from pathlib import Path
@@ -32,16 +31,6 @@ EXAMPLES = {
         ("6004", "A fence for the yard", "A man puts up a fence to stop dogs entering his yard.", "Was he worried his own pet might get out?"),
     ],
 }
-
-def interval(rows):
-    rng = random.Random(261206)
-    groups = [[r for r in rows if r["condition"] == g] for g in GROUPS]
-    draws = []
-    for _ in range(1500):
-        sample = [r for group in groups for r in rng.choices(group,k=len(group))]
-        draws.append(100 * sum(r["human_trials"] * r.get("correct",False) - r["human_correct"] for r in sample) / sum(r["human_trials"] for r in sample))
-    draws.sort()
-    return draws[37], draws[1462]
 
 def validate_manifest(model, content, reference):
     latest = {}
@@ -79,10 +68,24 @@ def validate_manifest(model, content, reference):
     return rows, baseline
 
 
-def weighted_accuracy(rows):
-    trials = sum(r["human_trials"] for r in rows)
-    model_correct = sum(r.get("correct", False) * r["human_trials"] for r in rows)
-    return 100 * model_correct / trials, 100 * sum(r["human_correct"] for r in rows) / trials
+def classification_metrics(rows, *, human=False):
+    true_positive = predicted_positive = actual_positive = 0
+    for row in rows:
+        positive = row["gold"] == "yes"
+        trials = row["human_trials"]
+        actual_positive += trials if positive else 0
+        if human:
+            yes = row["human_correct"] if positive else trials - row["human_correct"]
+        else:
+            yes = trials if row["status"] == "scored" and row["answer"] == "yes" else 0
+        predicted_positive += yes
+        true_positive += yes if positive else 0
+    return {
+        "precision": 100 * true_positive / predicted_positive if predicted_positive else None,
+        "recall": 100 * true_positive / actual_positive if actual_positive else None,
+        "f1": 200 * true_positive / (predicted_positive + actual_positive)
+        if predicted_positive + actual_positive else None,
+    }
 
 
 def divergence_examples(manifests, baseline):
@@ -137,15 +140,17 @@ def build_report(results, output):
         content = (results / (model + ".jsonl")).read_bytes()
         rows, index = validate_manifest(model, content, index)
         manifests[model] = content, rows
-    for model, name in MODELS.items():
-        _, rows = manifests[model]
-        for group in ["all",*GROUPS]:
-            subset = [r for r in rows if group=="all" or r["condition"]==group]
-            trials = sum(r["human_trials"] for r in subset)
-            score, human = weighted_accuracy(subset)
-            lo,hi = interval(subset)
-            summary.append(dict(model=name,condition=group,items=len(subset),trials=trials,
-                                model_pct=score,human_pct=human,gap=score-human,ci_low=lo,ci_high=hi))
+    sources = [(name, manifests[model][1], False) for model, name in MODELS.items()]
+    sources.insert(0, ("People", sources[0][1], True))
+    for group in ("all", *GROUPS):
+        for name, rows, human in sources:
+            subset = [r for r in rows if group == "all" or r["condition"] == group]
+            summary.append(dict(
+                model=name, condition=group, items=len(subset),
+                trials=sum(r["human_trials"] for r in subset),
+                unscorable_items=0 if human else sum(r["status"] == "invalid_answer" for r in subset),
+                **classification_metrics(subset, human=human),
+            ))
     examples = divergence_examples(manifests, index)
     output.mkdir(parents=True, exist_ok=True)
     for model, (content, _) in manifests.items():
@@ -156,13 +161,23 @@ def build_report(results, output):
     sections=[]
     for group,title in zip(["all",*GROUPS],["All items","Jokes","Straight counterparts","Expected endings"]):
         subset=[r for r in summary if r["condition"]==group]
-        table="".join(f'<tr><th>{r["model"]}</th><td>{r["model_pct"]:.2f}%</td><td>{r["gap"]:+.2f}</td><td>{r["ci_low"]:+.2f} to {r["ci_high"]:+.2f}</td></tr>' for r in subset)
-        sections.append(f'<section><h2>{title}</h2><p>{subset[0]["items"]} items · Human accuracy {subset[0]["human_pct"]:.2f}%</p><table><thead><tr><th>Model</th><th>Accuracy</th><th>Gap (pp)</th><th>95% interval (pp)</th></tr></thead><tbody>{table}</tbody></table></section>')
+        table = "".join(
+            f'<tr><th scope="row">{r["model"]}</th>' + "".join(
+                f'<td>{r[key]:.2f}%</td>' if r[key] is not None else '<td>—</td>'
+                for key in ("precision", "recall", "f1")
+            ) + '</tr>'
+            for r in subset
+        )
+        sections.append(
+            f'<section><h2>{title}</h2><p>{subset[0]["items"]} items</p>'
+            '<table><thead><tr><th>Model or baseline</th><th>Precision</th><th>Recall</th><th>F1</th>'
+            f'</tr></thead><tbody>{table}</tbody></table></section>'
+        )
     links=" · ".join(f'<a href="{m}.jsonl">{n}</a>' for m,n in MODELS.items())
     page="""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HumanBench | Turing Jest</title><style>
     *{box-sizing:border-box}body{margin:0;background:#faf8f3;color:#22261e;font:16px/1.5 system-ui}main{max-width:900px;margin:auto;padding:32px clamp(16px,5vw,64px) 70px}header{font-weight:750;border-bottom:2px solid;padding-bottom:14px;color:#234c38}h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.05}h1{font-size:clamp(42px,7vw,78px);letter-spacing:-.045em;margin-bottom:12px}h2{font-size:32px;margin-bottom:6px}section{margin:40px 0}p{max-width:75ch}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:10px 4px;border-bottom:1px solid #c8cebf;text-align:right}th:first-child{text-align:left}thead{background:#e5ecdf}a{color:#215a3c}.example{margin:12px 0;padding:14px 18px;border-left:3px solid #8ba290;background:#f0f2e9}.example h4,.example p{margin:0 0 6px}.example p:last-child{margin-bottom:0}.outcome{color:#315a44;font-weight:650}@media(max-width:520px){table{font-size:12px}}</style><main><header>HumanBench · <a href="https://github.com/Prabhat2211/humanbench">Source on GitHub</a></header><h1>Understanding a joke</h1><p>Each of the three models was scored on the same <strong>400 unique yes/no items</strong>, for <strong>1,200 model-item evaluations</strong>. The set contains 160 jokes, 160 straight counterparts, and 80 expected endings. The human comparison uses <strong>9,480 responses from 158 participants</strong> in the released data.</p>"""
     page+="".join(sections)+examples
-    page+=f'''<section><h2>Method and data</h2><p>Scores weight each item by its number of human trials. Positive gaps indicate higher model accuracy. Intervals use 1,500 paired item bootstrap draws stratified by condition, treating human responses to each item as fixed. They describe item sampling uncertainty. One final response per model and item was evaluated at {html.escape(str(protocol["effort"]))} effort with a {html.escape(str(protocol["output_token_cap"]))}-token output limit. Invalid answers count as incorrect. The human baseline uses 9,480 released trials from 158 participants. The study names 160 participants. Public availability of these questions means prior exposure during model training is possible.</p><p><a href="scores.csv">Score table</a> · <a href="protocol.json">Run protocol</a> · <a href="https://github.com/seantrott/humor_llms">Turing Jest data</a></p><p>Run manifests: {links}</p></section><section><h2>Benchmark catalog</h2><p><a href="https://sarcbench.com/methodology">SarcBench</a> measures sarcasm interpretation. <a href="https://arxiv.org/abs/2507.21476">HumorBench</a> tests cartoon-caption explanations. <a href="https://disi-unibo-nlp.github.io/Phunny/">Phunny</a> evaluates pun reasoning.</p></section></main></html>'''
+    page+=f'''<section><h2>Method and data</h2><p>“Yes” is the positive class. Precision is the share of yes predictions that match the key. Recall is the share of gold yes items recovered. F1 is the harmonic mean of precision and recall. Model predictions are weighted by the number of human trials for each item. The human metrics pool the individual responses. One final response per model and item was evaluated at {html.escape(str(protocol["effort"]))} effort with a {html.escape(str(protocol["output_token_cap"]))}-token output limit. Unscorable model replies are abstentions. They generate no yes prediction and reduce recall when the key is yes. A dash indicates an undefined metric. The CSV includes unscorable item counts. The human baseline uses 9,480 released trials from 158 participants. The study names 160 participants. Public availability of these questions means prior exposure during model training is possible.</p><p><a href="scores.csv">Score table</a> · <a href="protocol.json">Run protocol</a> · <a href="https://github.com/seantrott/humor_llms">Turing Jest data</a></p><p>Run manifests: {links}</p></section><section><h2>Benchmark catalog</h2><p><a href="https://sarcbench.com/methodology">SarcBench</a> measures sarcasm interpretation. <a href="https://arxiv.org/abs/2507.21476">HumorBench</a> tests cartoon-caption explanations. <a href="https://disi-unibo-nlp.github.io/Phunny/">Phunny</a> evaluates pun reasoning.</p></section></main></html>'''
     (output/"index.html").write_text(page)
     for r in summary:
         if r["condition"]=="all": print(r)

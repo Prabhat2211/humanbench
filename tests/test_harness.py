@@ -243,19 +243,25 @@ class HarnessTests(unittest.TestCase):
             report.build_report(source, output)
         self.assertFalse(output.exists())
 
-    def test_weighted_accuracy_and_frozen_release(self):
-        self.assertEqual(report.weighted_accuracy([
-            {"correct": True, "human_trials": 1, "human_correct": 1},
-            {"correct": False, "human_trials": 9, "human_correct": 4},
-        ]), (10, 50))
+    def test_classification_metrics_and_frozen_release(self):
+        rows = [
+            {"gold": "yes", "answer": "yes", "status": "scored", "human_trials": 2, "human_correct": 1},
+            {"gold": "yes", "status": "invalid_answer", "human_trials": 6, "human_correct": 5},
+            {"gold": "no", "answer": "yes", "status": "scored", "human_trials": 2, "human_correct": 1},
+        ]
+        self.assertEqual(report.classification_metrics(rows), {"precision": 50, "recall": 25, "f1": 100 / 3})
+        self.assertEqual(report.classification_metrics(rows, human=True),
+                         {"precision": 600 / 7, "recall": 75, "f1": 80})
+        self.assertEqual(report.classification_metrics(rows[1:2]),
+                         {"precision": None, "recall": 0, "f1": 0})
         self.assertEqual(report.main(ROOT / "results", self.path), 0)
         with (self.path / "scores.csv").open() as stream:
-            rows = {r["model"]: r for r in csv.DictReader(stream) if r["condition"] == "all"}
-        for name, score in {"GPT-6.2 Astra": 92.17299578059071,
-                            "Claude Fable 5.2": 86.70886075949367,
-                            "Gemini 4 Carbon": 83.0168776371308}.items():
-            self.assertAlmostEqual(float(rows[name]["model_pct"]), score)
-            self.assertAlmostEqual(float(rows[name]["human_pct"]), 89.4620253164557)
+            scores = list(csv.DictReader(stream))
+        self.assertEqual(len(scores), 16)
+        self.assertEqual({r["model"] for r in scores}, {"People", *report.MODELS.values()})
+        overall = {r["model"]: round(float(r["f1"]), 2) for r in scores if r["condition"] == "all"}
+        self.assertEqual(overall, {"People": 89.77, "GPT-6.2 Astra": 91.99,
+                                   "Claude Fable 5.2": 88.11, "Gemini 4 Carbon": 80.92})
         page = (self.path / "index.html").read_text()
         for phrase in ("400 unique yes/no items", "1,200 model-item evaluations",
                        "9,480 responses from 158 participants", "All three models missed 8 of 160",

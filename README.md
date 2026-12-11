@@ -38,7 +38,11 @@ The harness sends only the prompt and records the returned answer, correctness, 
 | `full` | Run or resume the three-model Turing Jest study in results/ |
 | `report` | Validate the completed manifests and build the site |
 
-Prefix each command with `python3 -m humanbench`. To run the full study from scratch, use a separate checkout with an empty results directory. Normal resume skips previously scored and invalid model answers and retries transport errors. The study runner pins the two upstream data blobs by hash. [Turing Jest data and study code](https://github.com/seantrott/humor_llms)
+Prefix each command with `python3 -m humanbench`. On macOS or Linux, start a fresh full study with `python3 -m humanbench full --results runs/turing-jest`. Resume requires the same protocol and a single writer. It skips scored items and terminal invalid answers, and retries unresolved items. A run exits nonzero when any provider still has unresolved items. Build its report with `python3 -m humanbench report --results runs/turing-jest`. The study runner pins the two upstream data blobs by hash. [Turing Jest data and study code](https://github.com/seantrott/humor_llms)
+
+## Offline tests
+
+Run `python3 -B -m unittest discover -v`. CI runs the same suite without credentials.
 
 ## Repository layout
 

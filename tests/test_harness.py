@@ -256,7 +256,13 @@ class HarnessTests(unittest.TestCase):
                             "Gemini 4 Carbon": 83.0168776371308}.items():
             self.assertAlmostEqual(float(rows[name]["model_pct"]), score)
             self.assertAlmostEqual(float(rows[name]["human_pct"]), 89.4620253164557)
-        self.assertIn("reason unavailable", (self.path / "index.html").read_text())
+        page = (self.path / "index.html").read_text()
+        for phrase in ("400 unique yes/no items", "1,200 model-item evaluations",
+                       "9,480 responses from 158 participants", "All three models missed 8 of 160",
+                       "All three models missed 6 of 160", "All three models missed 5 of 80",
+                       "People correct: <strong>18/21", "All three models got it right"):
+            self.assertIn(phrase, page)
+        self.assertNotIn("<details>", page)
 
     def test_bad_last_manifest_preserves_output_even_with_optimization(self):
         source = self.path / "source"

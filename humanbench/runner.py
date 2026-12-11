@@ -1,5 +1,6 @@
 """Execution of binary-answer evaluation cases across model providers."""
 import json
+from http.client import IncompleteRead
 from urllib.request import urlopen
 from urllib.error import HTTPError, URLError
 
@@ -21,11 +22,11 @@ def evaluate_case(provider, model, credential, prompt, result):
                 "insufficient_quota" in codes
                 or (error.code == 429 and ("limit: 0" in message or "perday" in message))
             )
-        except (ValueError, AttributeError, OSError):
+        except (ValueError, AttributeError, OSError, IncompleteRead):
             quota_exhausted = False
         return {**result, "status": "http_error", "http_status": error.code,
                 "quota_exhausted": quota_exhausted}
-    except (URLError, OSError):
+    except (URLError, OSError, IncompleteRead):
         return {**result, "status": "connection_error"}
     except (ValueError, KeyError, TypeError, AttributeError):
         return {**result, "status": "response_format_error"}

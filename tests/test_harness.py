@@ -7,6 +7,7 @@ import sys
 import tempfile
 import threading
 import unittest
+from http.client import IncompleteRead
 from pathlib import Path
 from unittest.mock import patch
 from urllib.error import HTTPError
@@ -167,10 +168,44 @@ class HarnessTests(unittest.TestCase):
         with patch("humanbench.runner.urlopen", side_effect=error):
             self.assertTrue(evaluate_case("openai", "mock", "key", "prompt", {})["quota_exhausted"])
 
+    def test_truncated_http_bodies_preserve_retryable_error_status(self):
+        class TruncatedBody(io.BytesIO):
+            def read(self, *args):
+                raise IncompleteRead(b"partial")
+
+        error = HTTPError("https://example.test", 429, "quota", {}, TruncatedBody())
+        with patch("humanbench.runner.urlopen", side_effect=error):
+            result = evaluate_case("openai", "mock", "key", "prompt", {})
+        self.assertEqual(result["status"], "http_error")
+        self.assertEqual(result["http_status"], 429)
+        self.assertFalse(result["quota_exhausted"])
+
+        with patch("humanbench.runner.urlopen", return_value=TruncatedBody()):
+            result = evaluate_case("openai", "mock", "key", "prompt", {})
+        self.assertEqual(result["status"], "connection_error")
+
+    def test_report_rejects_unrelated_protocol_before_writing(self):
+        source = self.path / "source"
+        source.mkdir()
+        output = self.path / "output"
+        manifest = source / "full-protocol.json"
+        manifest.write_text(json.dumps(full.protocol()))
+        self.assertTrue(full.validate_protocol(manifest))
+        manifest.write_text(json.dumps({**full.protocol(), "effort": "unrelated",
+                                        "output_token_cap": 8192, "models": {}}))
+        for model in report.MODELS:
+            filename = model + ".jsonl"
+            (source / filename).write_bytes((ROOT / "results" / filename).read_bytes())
+        with self.assertRaisesRegex(ValueError, "effort, models, output_token_cap"):
+            report.build_report(source, output)
+        self.assertFalse(output.exists())
+
     def test_failed_or_malformed_provider_responses_stay_retryable(self):
         cases = [
             ("openai", {"status": "failed", "error": {"code": "server_error"}}),
             ("openai", {"status": "in_progress"}),
+            ("openai", {"status": "completed", "model": "gpt-6.2-astra"}),
+            ("openai", {"status": "completed", "output": {}}),
             ("gemini", {}),
             ("gemini", {"candidates": [{"finishReason": "OTHER"}]}),
             ("gemini", {"candidates": [{"content": {"parts": [{"text": "yes"}]}}]}),

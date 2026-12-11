@@ -47,13 +47,18 @@ def protocol():
 
 
 def validate_protocol(path):
-    expected = protocol()
     if not path.exists():
         if any(path.parent.glob("*.jsonl")):
             raise ValueError(f"Missing protocol for existing results in {path.parent}")
         return False
 
-    saved = json.loads(path.read_text())
+    parse_protocol(path.read_bytes(), path)
+    return True
+
+
+def parse_protocol(content, path):
+    expected = protocol()
+    saved = json.loads(content)
     if not isinstance(saved, dict):
         raise ValueError(f"Invalid saved protocol in {path}")
     digest = hashlib.sha256(json.dumps(saved, sort_keys=True).encode()).hexdigest()
@@ -62,9 +67,9 @@ def validate_protocol(path):
     changed = [field for field in sorted(expected.keys() | saved.keys())
                if expected.get(field) != saved.get(field) or field not in expected or field not in saved]
     if changed:
-        raise ValueError(f"Cannot resume {path.parent}. Changed protocol fields: "
+        raise ValueError(f"Changed protocol fields in {path}: "
                          f"{', '.join(changed)}. Use a fresh output directory.")
-    return True
+    return saved
 
 
 def classify_model(result, expected_model):

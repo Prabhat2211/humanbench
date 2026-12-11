@@ -65,7 +65,10 @@ def unpack(provider, data):
         status = data["status"]
         if status not in ("completed", "incomplete"):
             raise ValueError("OpenAI returned a nonterminal or failed response")
-        blocks = [part for item in data.get("output", [])
+        output = data.get("output", [] if status == "incomplete" else None)
+        if not isinstance(output, list):
+            raise ValueError("OpenAI response output must be an array")
+        blocks = [part for item in output
                   if item["type"] == "message" for part in item["content"]]
         answer = "".join(part["text"] for part in blocks if part["type"] == "output_text")
         reason = (data.get("incomplete_details") or {}).get("reason") or status

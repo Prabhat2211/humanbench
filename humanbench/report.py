@@ -7,6 +7,8 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+from .full import parse_protocol
+
 MODELS = {"gpt-6.2-astra":"GPT-6.2 Astra","claude-fable-5-2":"Claude Fable 5.2","gemini-4-carbon":"Gemini 4 Carbon"}
 GROUPS = ["joke","straight","expected"]
 OUT = Path("site/dist")
@@ -68,10 +70,9 @@ def build_report(results, output):
     details = []
     index = None
     manifests = {}
-    protocol_content = (results / "full-protocol.json").read_bytes()
-    protocol = json.loads(protocol_content)
-    if not isinstance(protocol, dict) or not {"prompt", "effort", "output_token_cap", "dataset_blobs"} <= protocol.keys():
-        raise ValueError("Invalid run protocol")
+    protocol_path = results / "full-protocol.json"
+    protocol_content = protocol_path.read_bytes()
+    protocol = parse_protocol(protocol_content, protocol_path)
     for model in MODELS:
         content = (results / (model + ".jsonl")).read_bytes()
         rows, index = validate_manifest(model, content, index)

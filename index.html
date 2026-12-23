@@ -217,9 +217,8 @@ accept an implied meaning that all three models reject.</p>
 <h2 id="method">Method</h2>
 <ul>
 <li>All three model APIs received the same task wording and answer
-choices. Each evaluation used a zero-shot generated answer with low
-reasoning effort. The output limit started at 256 tokens and rose to
-2,048 on retry if the first response hit the limit.</li>
+choices. Each evaluation used a fresh zero-shot request and scored the
+generated answer.</li>
 <li>Detection and comprehension accept Yes or No. Appreciation accepts
 one rating from 1 to 5. Human classification metrics pool observed
 responses.</li>
@@ -269,6 +268,45 @@ Jest paper</a> · <a
 href="https://github.com/seantrott/humor_llms/tree/a1c4fceae24b20976a13c4b2584d0834cc728e12">Study
 data and notebooks</a></li>
 </ul>
+<h3 id="model-settings">Model settings</h3>
+<table>
+<thead>
+<tr>
+<th>Model ID</th>
+<th>API</th>
+<th>Reasoning or thinking</th>
+<th>Temperature</th>
+<th>Output token parameter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gemini-4-carbon</code></td>
+<td>Google Gemini <code>generateContent</code></td>
+<td><code>thinkingConfig.thinkingLevel = LOW</code></td>
+<td>Omitted</td>
+<td><code>maxOutputTokens</code></td>
+</tr>
+<tr>
+<td><code>gpt-6.2-astra</code></td>
+<td>OpenAI Responses</td>
+<td><code>reasoning.effort = low</code></td>
+<td>Omitted</td>
+<td><code>max_output_tokens</code></td>
+</tr>
+<tr>
+<td><code>claude-fable-5-2</code></td>
+<td>Anthropic Messages</td>
+<td><code>output_config.effort = low</code></td>
+<td>Omitted</td>
+<td><code>max_tokens</code></td>
+</tr>
+</tbody>
+</table>
+<p>The requests also omitted <code>top_p</code>, <code>top_k</code>, and
+random seed settings. Sampling behavior followed each API's defaults.
+Each output limit started at 256 tokens and rose to 2,048 on retry after
+a token-limit stop. OpenAI requests set <code>store = false</code>.</p>
 <h3 id="prompts-used">Prompts used</h3>
 <p>The runner filled in <code>{sentence}</code> and, for comprehension,
 <code>{probe}</code> with benchmark text.</p>

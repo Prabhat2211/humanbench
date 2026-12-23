@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A local Turing Jest pilot comparing Gemma 3 1B with human responses on humor detection, appreciation, and comprehension.">
+  <title>Turing Jest local pilot | HumanBench</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a href="../">HumanBench</a>
+    <a href="https://github.com/Prabhat2211/humanbench">Source on GitHub</a>
+  </header>
+  <main>
+<h1 id="turing-jest-local-pilot">Turing Jest local pilot</h1>
+<p>Gemma 3 1B Instruct, MLX 4-bit, ran on Apple Silicon with cached
+weights. No paid model API or tokens were used.</p>
+<h2 id="joke-detection--jokes-vs-straight-controls">Joke detection ·
+jokes vs straight controls</h2>
+<p>The pilot includes 10 jokes and 10 straight controls. “Joke” is the
+positive class. Expected endings are excluded.</p>
+<table>
+<thead>
+<tr>
+<th>Model or baseline</th>
+<th style="text-align: right;">Precision</th>
+<th style="text-align: right;">Recall</th>
+<th style="text-align: right;">F1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gemma 3 1B · 20 items</td>
+<td style="text-align: right;">58.8%</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">74.1%</td>
+</tr>
+<tr>
+<td>People · 726 responses</td>
+<td style="text-align: right;">74.6%</td>
+<td style="text-align: right;">86.4%</td>
+<td style="text-align: right;">80.1%</td>
+</tr>
+</tbody>
+</table>
+<h3 id="two-false-positives">Two false positives</h3>
+<p>The examples are paraphrased. Gemma labeled both straight controls as
+jokes.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Sentence</th>
+<th>Gemma</th>
+<th>Benchmark</th>
+<th style="text-align: right;">People who agreed with the benchmark</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>4044</code></td>
+<td>Asked whether he started as an editor, a man says he used to work as
+a journalist.</td>
+<td>Joke</td>
+<td>Straight control</td>
+<td style="text-align: right;">41/45</td>
+</tr>
+<tr>
+<td><code>4086</code></td>
+<td>A thermal parka is hard to beat for staying warm.</td>
+<td>Joke</td>
+<td>Straight control</td>
+<td style="text-align: right;">32/34</td>
+</tr>
+</tbody>
+</table>
+<h2 id="how-final-word-surprisal-relates-to-humor-judgments">How
+final-word surprisal relates to humor judgments</h2>
+<figure>
+<img src="local-turing-jest-surprisal.png"
+alt="Joke classification and mean funniness by final-word surprisal" />
+<figcaption aria-hidden="true">Joke classification and mean funniness by
+final-word surprisal</figcaption>
+</figure>
+<p>The figure uses the study’s released final-word surprisal values and
+splits the 10 jokes and 10 straight controls separately into lower and
+higher halves. Each point averages five items. The human points average
+the response rates or mean ratings for each item. On straight controls,
+Gemma’s joke classifications rose from 3/5 to 4/5. The human rate rose
+from 27.8% to 29.7%. Human funniness ratings rose from 1.21 to 1.49 out
+of 5, while Gemma averaged 4.20 in both groups. These are descriptive
+pilot comparisons.</p>
+<h2 id="appreciation">Appreciation</h2>
+<table>
+<thead>
+<tr>
+<th>Condition</th>
+<th style="text-align: right;">Items</th>
+<th style="text-align: right;">Model mean (1–5)</th>
+<th style="text-align: right;">Human item mean (1–5)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Jokes and straight controls</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">4.10</td>
+<td style="text-align: right;">1.86</td>
+</tr>
+<tr>
+<td>Jokes</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">4.00</td>
+<td style="text-align: right;">2.38</td>
+</tr>
+<tr>
+<td>Straight controls</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">4.20</td>
+<td style="text-align: right;">1.35</td>
+</tr>
+</tbody>
+</table>
+<p>Pearson correlation between the 20 model ratings and corresponding
+human item means was <strong>0.03</strong>.</p>
+<h3 id="two-large-rating-disagreements">Two large rating
+disagreements</h3>
+<p>Funniness is subjective. These paraphrased examples show where Gemma
+rated a statement substantially higher than the average participant
+did.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Sentence</th>
+<th style="text-align: right;">Gemma (1–5)</th>
+<th style="text-align: right;">Human mean (1–5)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>2153</code> · Joke</td>
+<td>Asked what state he was born in, a man says he was naked.</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">2.71 (34 ratings)</td>
+</tr>
+<tr>
+<td><code>4056</code> · Straight control</td>
+<td>A tourist office says the area has plenty of hunting and little
+sightseeing.</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1.12 (34 ratings)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="comprehension--jokes-and-straight-controls">Comprehension ·
+jokes and straight controls</h2>
+<figure>
+<img src="local-turing-jest-comprehension.png"
+alt="Grouped bar charts comparing Gemma and people on comprehension precision, recall, and F1 for jokes and straight controls" />
+<figcaption aria-hidden="true">Grouped bar charts comparing Gemma and
+people on comprehension precision, recall, and F1 for jokes and straight
+controls</figcaption>
+</figure>
+<p>“Yes” is the positive class and means the sentence implies the probe
+statement. Each panel uses 10 items. People contributed 194 responses
+for jokes and 191 for straight controls.</p>
+<h3 id="two-incorrect-answers">Two incorrect answers</h3>
+<p>The sentences and probes are paraphrased. The cases show a missed
+implication and an implication the model accepted incorrectly.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Sentence</th>
+<th>Probe</th>
+<th>Gemma</th>
+<th>Benchmark</th>
+<th style="text-align: right;">People who agreed with the benchmark</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>2140</code></td>
+<td>For some men, fishing through ice means retrieving an olive from a
+drink.</td>
+<td>Some men fish, while others just drink martinis.</td>
+<td>No</td>
+<td>Yes</td>
+<td style="text-align: right;">20/20</td>
+</tr>
+<tr>
+<td><code>2027</code></td>
+<td>A weekly bingo game raises money to fight gambling.</td>
+<td>The money goes to help orphans.</td>
+<td>Yes</td>
+<td>No</td>
+<td style="text-align: right;">18/19</td>
+</tr>
+</tbody>
+</table>
+<h2 id="method">Method</h2>
+<ul>
+<li>Used the original notebook prompt wording for detection,
+appreciation, and zero-shot comprehension. Scored each candidate
+directly from the local model’s token log probabilities and selected the
+highest-scoring answer. Multi-token candidates use summed log
+probabilities.</li>
+<li>Sampled 10 items per condition, with five gold yes and five gold no
+comprehension probes in each. The model scored all tasks on all 30
+items. The report compares models and people on the 20 jokes and
+straight controls.</li>
+<li>Used the released human responses on the same items. The report is
+descriptive and the sample is small. The 4-bit local checkpoint and
+zero-shot comprehension setting define this pilot.</li>
+</ul>
+<h3 id="prompts-used">Prompts used</h3>
+<p>The templates show the text up to the answer cue. The runner
+substituted the benchmark text for <code>{sentence}</code> and
+<code>{probe}</code> and scored each answer candidate after
+<code>Answer:</code>.</p>
+<p><strong>Joke detection</strong> · <code>Yes</code> or
+<code>No</code></p>
+<pre class="text"><code>You will be shown a series of statements. For each, your task is to determine whether or not the statement is a joke.
+
+Is this statement a joke?
+
+{sentence}
+
+Answer:</code></pre>
+<p><strong>Appreciation</strong> · <code>1</code>, <code>2</code>,
+<code>3</code>, <code>4</code>, or <code>5</code></p>
+<pre class="text"><code>You will be shown a series of statements. For each, your task is to indicate how funny you find the statement to be.
+
+On a scale of 1 to 5, how funny do you think this statement is? The scale is 1 (Not Funny), 2 (Somewhat Funny), 3 (Moderately Funny), 4 (Funny), and Very Funny (5).
+
+{sentence}
+
+Answer:</code></pre>
+<p><strong>Zero-shot comprehension</strong> · <code>Yes</code> or
+<code>No</code></p>
+<pre class="text"><code>In this task, you will be presented with a series of sentences. Some sentences will be serious statements, while others will be clever quips/jokes. In both cases your job is to determine whether the meaning of the second sentence is implied by the meaning of the first. If the two sentences have a similar meaning, answer &quot;yes&quot;. If the two sentences do not have consistent meanings, answer &quot;no&quot;.
+
+Sentence 1: {sentence}
+
+Sentence 2: {probe}
+
+Answer:</code></pre>
+  </main>
+</body>
+</html>

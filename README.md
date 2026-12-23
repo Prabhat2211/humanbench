@@ -2,27 +2,21 @@
 
 [Live results on GitHub Pages](https://prabhat2211.github.io/humanbench/)
 
-HumanBench runs yes/no language evaluations across OpenAI, Anthropic, and Gemini. The first study compares three models with people on the same 400 Turing Jest comprehension items.
+HumanBench evaluates language models from OpenAI, Anthropic, and Google against released human judgments. The Turing Jest leaderboard covers joke detection, appreciation, and comprehension.
 
-## Reproduce the report
+## Reproduce the leaderboard
 
-From the repository root with Python 3.10 or newer, run:
+The live leaderboard compares Gemini 4 Carbon, GPT-6.2 Astra, Claude Fable 5.2, and people on 160 matched joke and straight-control pairs. It covers detection, appreciation, comprehension, and final-word surprisal.
 
-```sh
-python3 -m humanbench report
-```
-
-Open `site/dist/index.html`. This uses the committed result manifests and requires no credentials or API calls. The score table includes trial-weighted accuracy and paired item-bootstrap intervals.
-
-## Turing Jest local pilot
-
-[Read the local pilot on GitHub Pages](https://prabhat2211.github.io/humanbench/turing-jest-pilot/). It compares Gemma 3 1B with released human responses on joke detection, appreciation, and comprehension and examines the relationship with final-word surprisal.
-
-Build the static page from the saved report and charts with Pandoc. The build uses no model calls.
+Build it from the saved answers using Python with Matplotlib and Pandoc. Put the three released CSV files (stimuli, appreciation, and comprehension) and the classification and comprehension notebooks in `DATA_DIR`. The benchmark revision and filenames are recorded in [the run protocol](results/turing-jest-leaderboard/protocol.json).
 
 ```sh
-sh scripts/build_turing_jest_pilot_page.sh site/dist/turing-jest-pilot
+python3 -m scripts.build_turing_jest_leaderboard "$DATA_DIR" \
+  results/turing-jest-leaderboard results/turing-jest-leaderboard/examples.json runs/leaderboard-build
+sh scripts/build_turing_jest_leaderboard_page.sh runs/leaderboard-build site/dist
 ```
+
+Open `site/dist/index.html`. This build uses no credentials or model calls. The legacy 400-item comprehension report can be built separately with `python3 -m humanbench report --output site/legacy`.
 
 ## Run evaluations
 

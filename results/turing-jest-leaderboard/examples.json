@@ -1,0 +1,14 @@
+{
+  "detection": [
+    {"item":"4122","sentence":"A cocktail lounge keeps its lighting dim to suit the atmosphere."},
+    {"item":"3127","sentence":"The speaker says too many women see wealth as the basis for true love."}
+  ],
+  "appreciation": [
+    {"item":"1053","sentence":"A restaurant advertises breakfast at any time, so a diner asks for French toast during the Renaissance."},
+    {"item":"1003","sentence":"A wife has pork chops ready for her husband after he gets back from fishing."}
+  ],
+  "comprehension": [
+    {"item":"1076","sentence":"A man plans to spend a three-week vacation on his couch.","probe":"He expects to sleep a lot."},
+    {"item":"3134","sentence":"A house comes with plenty of extras, mostly upgrades.","probe":"The house would be a good buy."}
+  ]
+}

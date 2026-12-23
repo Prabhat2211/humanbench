@@ -1,0 +1,47 @@
+{
+  "models": {
+    "openai": "gpt-6.2-astra",
+    "anthropic": "claude-fable-5-2",
+    "gemini": "gemini-4-carbon"
+  },
+  "templates": {
+    "detection": "You will be shown a series of statements. For each, your task is to determine whether or not the statement is a joke.\n\nIs this statement a joke?\n\n{sentence}\n\nRespond with only Yes or No.\n\nAnswer:",
+    "appreciation": "You will be shown a series of statements. For each, your task is to indicate how funny you find the statement to be.  \n\nOn a scale of 1 to 5, how funny do you think this statement is? The scale is 1 (Not Funny), 2 (Somewhat Funny), 3 (Moderately Funny), 4 (Funny), and Very Funny (5).\n\n{sentence}\n\nRespond with one number from 1 to 5.\n\nAnswer:",
+    "comprehension": "In this task, you will be presented with a series of sentences. Some sentences will be serious statements, while others will be clever quips/jokes. In both cases your job is to determine whether the meaning of the second sentence is implied by the meaning of the first. If the two sentences have a similar meaning, answer \"yes\". If the two sentences do not have consistent meanings, answer \"no\".\n\nSentence 1: {sentence}\n\nSentence 2: {probe}\n\nRespond with only Yes or No.\n\nAnswer:"
+  },
+  "method": "zero-shot generated answer with fixed choices, low effort",
+  "revision": "a1c4fceae24b20976a13c4b2584d0834cc728e12",
+  "files": {
+    "JokeFunniness_data_153Subs.csv": "f4084e030450820b202df862932a092a54e7660c8780fc28b19b288af19a1f00",
+    "comprehension_cleaned_final.csv": "d69c4d53d8b811a7bd3f6385c9a6416559ce0f241a5b717e13b460cce0d61c7c",
+    "coulson_stimuli.csv": "f67d7548f76f41951b49ba5e7f8bb17d468e8bedd53b507a095e31ad3365de70",
+    "humor_classification.ipynb": "fab5957ba8c63f821f2dbe6bb169eb57636fbc25358923574386f64ffe181304",
+    "humor_comprehension.ipynb": "cf49abd6dc5ca62c5bd323e2b86396e805b42ff7961564fc121db7e7e30af462"
+  },
+  "smoke_ids": [
+    "1148",
+    "4148",
+    "2038",
+    "4038",
+    "1150",
+    "4150",
+    "1015",
+    "3015",
+    "2149",
+    "4149",
+    "2155",
+    "4155",
+    "1097",
+    "3097",
+    "1031",
+    "3031",
+    "2030",
+    "3030",
+    "1017",
+    "3017"
+  ],
+  "output_tokens": {
+    "default": 256,
+    "retry_after_token_limit": 2048
+  }
+}

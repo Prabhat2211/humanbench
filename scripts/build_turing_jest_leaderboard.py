@@ -323,7 +323,7 @@ These probes illustrate how the benchmark and human readers can accept an implie
 
 ## Method
 
-- All three model APIs received the same task wording and answer choices. Each evaluation used a zero-shot generated answer with low reasoning effort. The output limit started at 256 tokens and rose to 2,048 on retry if the first response hit the limit.
+- All three model APIs received the same task wording and answer choices. Each evaluation used a fresh zero-shot request and scored the generated answer.
 - Detection and comprehension accept Yes or No. Appreciation accepts one rating from 1 to 5. Human classification metrics pool observed responses.
 - When a model still gave no valid answer after retries, the run recorded an abstention. In the binary tasks, an abstention predicts no positive and counts as a false negative on a positive item. Appreciation means and correlations use valid ratings.
 
@@ -333,6 +333,16 @@ These probes illustrate how the benchmark and human readers can accept an implie
 
 - The [score CSV](turing-jest-scores.csv) includes 95% percentile bootstrap intervals for model-minus-human F1. Each replicate resamples matched joke and straight-control pairs and keeps the recorded human responses attached to their items.
 - The study supplies the item labels, human responses, and final-word surprisal values. [Turing Jest paper](https://doi.org/10.1111/cogs.70066) · [Study data and notebooks](https://github.com/seantrott/humor_llms/tree/{protocol['revision']})
+
+### Model settings
+
+| Model ID | API | Reasoning or thinking | Temperature | Output token parameter |
+|---|---|---|---|---|
+| `gemini-4-carbon` | Google Gemini `generateContent` | `thinkingConfig.thinkingLevel = LOW` | Omitted | `maxOutputTokens` |
+| `gpt-6.2-astra` | OpenAI Responses | `reasoning.effort = low` | Omitted | `max_output_tokens` |
+| `claude-fable-5-2` | Anthropic Messages | `output_config.effort = low` | Omitted | `max_tokens` |
+
+The requests also omitted `top_p`, `top_k`, and random seed settings. Sampling behavior followed each API's defaults. Each output limit started at {protocol['output_tokens']['default']:,} tokens and rose to {protocol['output_tokens']['retry_after_token_limit']:,} on retry after a token-limit stop. OpenAI requests set `store = false`.
 
 ### Prompts used
 

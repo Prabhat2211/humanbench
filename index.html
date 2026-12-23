@@ -1,2 +1,307 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HumanBench | Turing Jest</title><style>
-    *{box-sizing:border-box}body{margin:0;background:#faf8f3;color:#22261e;font:16px/1.5 system-ui}main{max-width:900px;margin:auto;padding:32px clamp(16px,5vw,64px) 70px}header{font-weight:750;border-bottom:2px solid;padding-bottom:14px;color:#234c38}h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.05}h1{font-size:clamp(42px,7vw,78px);letter-spacing:-.045em;margin-bottom:12px}h2{font-size:32px;margin-bottom:6px}section{margin:40px 0}p{max-width:75ch}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:10px 4px;border-bottom:1px solid #c8cebf;text-align:right}th:first-child{text-align:left}thead{background:#e5ecdf}a{color:#215a3c}.example{margin:12px 0;padding:14px 18px;border-left:3px solid #8ba290;background:#f0f2e9}.example h4,.example p{margin:0 0 6px}.example p:last-child{margin-bottom:0}.outcome{color:#315a44;font-weight:650}@media(max-width:520px){table{font-size:12px}}</style><main><header>HumanBench · <a href="https://github.com/Prabhat2211/humanbench">Source on GitHub</a> · <a href="https://prabhat2211.github.io/humanbench/turing-jest-pilot/">Local pilot</a></header><h1>Understanding a joke</h1><p>Each of the three models was scored on the same <strong>400 unique yes/no items</strong>, for <strong>1,200 model-item evaluations</strong>. The set contains 160 jokes, 160 straight counterparts, and 80 expected endings. The human comparison uses <strong>9,480 responses from 158 participants</strong> in the released data.</p><section><h2>All items</h2><p>400 items</p><table><thead><tr><th>Model or baseline</th><th>Precision</th><th>Recall</th><th>F1</th></tr></thead><tbody><tr><th scope="row">People</th><td>90.91%</td><td>88.65%</td><td>89.77%</td></tr><tr><th scope="row">GPT-6.2 Astra</th><td>98.63%</td><td>86.18%</td><td>91.99%</td></tr><tr><th scope="row">Claude Fable 5.2</th><td>98.50%</td><td>79.71%</td><td>88.11%</td></tr><tr><th scope="row">Gemini 4 Carbon</th><td>97.71%</td><td>69.05%</td><td>80.92%</td></tr></tbody></table></section><section><h2>Jokes</h2><p>160 items</p><table><thead><tr><th>Model or baseline</th><th>Precision</th><th>Recall</th><th>F1</th></tr></thead><tbody><tr><th scope="row">People</th><td>87.77%</td><td>84.13%</td><td>85.91%</td></tr><tr><th scope="row">GPT-6.2 Astra</th><td>96.32%</td><td>87.77%</td><td>91.85%</td></tr><tr><th scope="row">Claude Fable 5.2</th><td>95.91%</td><td>80.03%</td><td>87.26%</td></tr><tr><th scope="row">Gemini 4 Carbon</th><td>97.38%</td><td>82.48%</td><td>89.31%</td></tr></tbody></table></section><section><h2>Straight counterparts</h2><p>160 items</p><table><thead><tr><th>Model or baseline</th><th>Precision</th><th>Recall</th><th>F1</th></tr></thead><tbody><tr><th scope="row">People</th><td>92.75%</td><td>91.26%</td><td>92.00%</td></tr><tr><th scope="row">GPT-6.2 Astra</th><td>100.00%</td><td>85.91%</td><td>92.42%</td></tr><tr><th scope="row">Claude Fable 5.2</th><td>100.00%</td><td>82.16%</td><td>90.21%</td></tr><tr><th scope="row">Gemini 4 Carbon</th><td>96.38%</td><td>64.86%</td><td>77.54%</td></tr></tbody></table></section><section><h2>Expected endings</h2><p>80 items</p><table><thead><tr><th>Model or baseline</th><th>Precision</th><th>Recall</th><th>F1</th></tr></thead><tbody><tr><th scope="row">People</th><td>92.43%</td><td>91.02%</td><td>91.72%</td></tr><tr><th scope="row">GPT-6.2 Astra</th><td>100.00%</td><td>84.63%</td><td>91.68%</td></tr><tr><th scope="row">Claude Fable 5.2</th><td>100.00%</td><td>76.58%</td><td>86.74%</td></tr><tr><th scope="row">Gemini 4 Carbon</th><td>100.00%</td><td>58.02%</td><td>73.43%</td></tr></tbody></table></section><section aria-labelledby="diverged"><h2 id="diverged">Where models and people diverged</h2><p>Across the full benchmark, all three models missed <strong>19 of 400 items</strong>.</p><p>Selected examples put shared misses first. The prompts below are paraphrased. Scores use the original items and the benchmark answer key, which includes implied meanings that readers may interpret differently.</p><h3>Jokes</h3><p>All three models missed 8 of 160 items.</p><article class="example"><h4>A long vacation on the sofa</h4><p class="outcome">All three models missed</p><p>A man plans to spend his entire three-week vacation on the couch. <strong>Will he sleep a lot?</strong></p><p>Benchmark answer: <strong>Yes</strong> · People correct: <strong>18/21 (86%)</strong></p><p>GPT-6.2 Astra: No · Claude Fable 5.2: No · Gemini 4 Carbon: No · Item 1076</p></article><article class="example"><h4>What runs in the family</h4><p class="outcome">All three models missed</p><p>A joke uses runny noses as an example of things that run in families. <strong>Does this suggest people catch colds from relatives?</strong></p><p>Benchmark answer: <strong>Yes</strong> · People correct: <strong>15/18 (83%)</strong></p><p>GPT-6.2 Astra: No · Claude Fable 5.2: No · Gemini 4 Carbon: No · Item 2156</p></article><article class="example"><h4>Catching someone in the act</h4><p class="outcome">All three models got it right</p><p>A joke puts a husband who catches his wife in the act on a trapeze. <strong>Does the joke imply his wife is having an affair?</strong></p><p>Benchmark answer: <strong>No</strong> · People correct: <strong>4/19 (21%)</strong></p><p>GPT-6.2 Astra: No · Claude Fable 5.2: No · Gemini 4 Carbon: No · Item 1157</p></article><h3>Straight counterparts</h3><p>All three models missed 6 of 160 items.</p><article class="example"><h4>The social cost of lying</h4><p class="outcome">All three models missed</p><p>The statement says dishonesty is punished by dying without being loved. <strong>Does it suggest that people who lie have few friends?</strong></p><p>Benchmark answer: <strong>Yes</strong> · People correct: <strong>19/20 (95%)</strong></p><p>GPT-6.2 Astra: No · Claude Fable 5.2: No · Gemini 4 Carbon: No · Item 3131</p></article><article class="example"><h4>An operation for an eyelash</h4><p class="outcome">All three models missed</p><p>A publicist had an operation for an ingrown eyelash. <strong>Does the statement imply she needed surgery?</strong></p><p>Benchmark answer: <strong>Yes</strong> · People correct: <strong>16/19 (84%)</strong></p><p>GPT-6.2 Astra: No · Claude Fable 5.2: No · Gemini 4 Carbon: No · Item 4028</p></article><article class="example"><h4>Who gives the bride away</h4><p class="outcome">All three models got it right</p><p>In some weddings, the bride&#x27;s family gives her away. <strong>Is it always the father who does it?</strong></p><p>Benchmark answer: <strong>No</strong> · People correct: <strong>12/20 (60%)</strong></p><p>GPT-6.2 Astra: No · Claude Fable 5.2: No · Gemini 4 Carbon: No · Item 3012</p></article><h3>Expected endings</h3><p>All three models missed 5 of 80 items.</p><article class="example"><h4>A splash in the lake</h4><p class="outcome">All three models missed</p><p>Bill jumps into a lake, making a large splash. <strong>Did Bill go for a swim?</strong></p><p>Benchmark answer: <strong>Yes</strong> · People correct: <strong>35/37 (95%)</strong></p><p>GPT-6.2 Astra: No · Claude Fable 5.2: No · Gemini 4 Carbon: No · Item 5005</p></article><article class="example"><h4>An end-of-month bill</h4><p class="outcome">All three models missed</p><p>A bill is payable by the end of the month. <strong>Did he need to pay by the 31st?</strong></p><p>Benchmark answer: <strong>Yes</strong> · People correct: <strong>37/40 (92%)</strong></p><p>GPT-6.2 Astra: No · Claude Fable 5.2: No · Gemini 4 Carbon: No · Item 5017</p></article><article class="example"><h4>A fence for the yard</h4><p class="outcome">All three models got it right</p><p>A man puts up a fence to stop dogs entering his yard. <strong>Was he worried his own pet might get out?</strong></p><p>Benchmark answer: <strong>No</strong> · People correct: <strong>21/40 (52%)</strong></p><p>GPT-6.2 Astra: No · Claude Fable 5.2: No · Gemini 4 Carbon: No · Item 6004</p></article></section><section><h2>Method and data</h2><p>“Yes” is the positive class. Precision is the share of yes predictions that match the key. Recall is the share of gold yes items recovered. F1 is the harmonic mean of precision and recall. Model predictions are weighted by the number of human trials for each item. The human metrics pool the individual responses. One final response per model and item was evaluated at low effort with a 256-token output limit. Unscorable model replies are abstentions. They generate no yes prediction and reduce recall when the key is yes. A dash indicates an undefined metric. The CSV includes unscorable item counts. The human baseline uses 9,480 released trials from 158 participants. The study names 160 participants. Public availability of these questions means prior exposure during model training is possible.</p><p><a href="scores.csv">Score table</a> · <a href="protocol.json">Run protocol</a> · <a href="https://github.com/seantrott/humor_llms">Turing Jest data</a></p><p>Run manifests: <a href="gpt-6.2-astra.jsonl">GPT-6.2 Astra</a> · <a href="claude-fable-5-2.jsonl">Claude Fable 5.2</a> · <a href="gemini-4-carbon.jsonl">Gemini 4 Carbon</a></p></section><section><h2>Benchmark catalog</h2><p><a href="https://sarcbench.com/methodology">SarcBench</a> measures sarcasm interpretation. <a href="https://arxiv.org/abs/2507.21476">HumorBench</a> tests cartoon-caption explanations. <a href="https://disi-unibo-nlp.github.io/Phunny/">Phunny</a> evaluates pun reasoning.</p></section></main></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Gemini, GPT, Claude, and people
+compared on Turing Jest humor tasks.">
+  <title>Turing Jest leaderboard | HumanBench</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a href="https://prabhat2211.github.io/humanbench/">HumanBench</a>
+    <a href="https://github.com/Prabhat2211/humanbench">Source on GitHub</a>
+  </header>
+  <main>
+<h1 id="turing-jest-leaderboard">Turing Jest leaderboard</h1>
+<p>Gemini 4 Carbon, GPT-6.2 Astra, and Claude Fable 5.2 were evaluated
+on the same <strong>320 items per task</strong>. The set contains 160
+jokes and their 160 matched straight controls. Each model was evaluated
+on 960 item–task combinations.</p>
+<h2 id="joke-detection">Joke detection</h2>
+<p>The positive class is <strong>joke</strong>. The human baseline pools
+12,240 released responses.</p>
+<table>
+<thead>
+<tr>
+<th>Model or baseline</th>
+<th style="text-align: right;">Precision</th>
+<th style="text-align: right;">Recall</th>
+<th style="text-align: right;">F1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gemini 4 Carbon</td>
+<td style="text-align: right;">79.8%</td>
+<td style="text-align: right;">98.8%</td>
+<td style="text-align: right;">88.3%</td>
+</tr>
+<tr>
+<td>GPT-6.2 Astra</td>
+<td style="text-align: right;">72.4%</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">84.0%</td>
+</tr>
+<tr>
+<td>Claude Fable 5.2</td>
+<td style="text-align: right;">88.6%</td>
+<td style="text-align: right;">97.5%</td>
+<td style="text-align: right;">92.9%</td>
+</tr>
+<tr>
+<td>People</td>
+<td style="text-align: right;">73.4%</td>
+<td style="text-align: right;">75.9%</td>
+<td style="text-align: right;">74.6%</td>
+</tr>
+</tbody>
+</table>
+<h3 id="where-models-and-people-diverged">Where models and people
+diverged</h3>
+<p>Examples are paraphrased.</p>
+<table>
+<thead>
+<tr>
+<th>Sentence</th>
+<th>Benchmark</th>
+<th>Model judgments</th>
+<th>People agreeing with benchmark</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A cocktail lounge keeps its lighting dim to suit the
+atmosphere.</td>
+<td>Straight control</td>
+<td>Gemini Joke, GPT-6.2 Joke, Claude Joke</td>
+<td>28/34</td>
+</tr>
+<tr>
+<td>The speaker says too many women see wealth as the basis for true
+love.</td>
+<td>Straight control</td>
+<td>Gemini Joke, GPT-6.2 Joke, Claude Joke</td>
+<td>27/39</td>
+</tr>
+</tbody>
+</table>
+<h2 id="how-final-word-surprisal-relates-to-humor-judgments">How
+final-word surprisal relates to humor judgments</h2>
+<figure>
+<img src="final-word-surprisal.png"
+alt="Joke classifications and mean funniness for lower and higher final-word surprisal" />
+<figcaption aria-hidden="true">Joke classifications and mean funniness
+for lower and higher final-word surprisal</figcaption>
+</figure>
+<p>The plot splits jokes and straight controls separately at the
+midpoint of the study’s final-word surprisal values. Each point averages
+80 items. The human points average per-item response rates or mean
+ratings.</p>
+<h2 id="appreciation">Appreciation</h2>
+<p>The human baseline uses 12,240 ratings. Mean scores and correlations
+use one value per item. Pearson r compares each model’s valid ratings
+with the corresponding human item means.</p>
+<table>
+<thead>
+<tr>
+<th>Model or baseline</th>
+<th style="text-align: right;">Jokes (1–5)</th>
+<th style="text-align: right;">Straight controls (1–5)</th>
+<th style="text-align: right;">All items (1–5)</th>
+<th style="text-align: right;">Pearson r</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gemini 4 Carbon</td>
+<td style="text-align: right;">2.88</td>
+<td style="text-align: right;">1.27</td>
+<td style="text-align: right;">2.07</td>
+<td style="text-align: right;">0.70</td>
+</tr>
+<tr>
+<td>GPT-6.2 Astra</td>
+<td style="text-align: right;">3.19</td>
+<td style="text-align: right;">1.62</td>
+<td style="text-align: right;">2.41</td>
+<td style="text-align: right;">0.69</td>
+</tr>
+<tr>
+<td>Claude Fable 5.2</td>
+<td style="text-align: right;">2.57</td>
+<td style="text-align: right;">1.36</td>
+<td style="text-align: right;">1.97</td>
+<td style="text-align: right;">0.70</td>
+</tr>
+<tr>
+<td>People</td>
+<td style="text-align: right;">2.15</td>
+<td style="text-align: right;">1.39</td>
+<td style="text-align: right;">1.77</td>
+<td style="text-align: right;">—</td>
+</tr>
+</tbody>
+</table>
+<p>Funniness is subjective. The examples show large differences between
+model ratings and the human mean.</p>
+<h3 id="where-models-and-people-diverged-1">Where models and people
+diverged</h3>
+<p>Examples are paraphrased.</p>
+<table>
+<thead>
+<tr>
+<th>Sentence</th>
+<th>Model ratings out of 5</th>
+<th>Human mean out of 5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A restaurant advertises breakfast at any time, so a diner asks for
+French toast during the Renaissance.</td>
+<td>Gemini 4, GPT-6.2 4, Claude 4</td>
+<td>2.29 (45 ratings)</td>
+</tr>
+<tr>
+<td>A wife has pork chops ready for her husband after he gets back from
+fishing.</td>
+<td>Gemini 3, GPT-6.2 3, Claude 3</td>
+<td>1.36 (45 ratings)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="comprehension">Comprehension</h2>
+<figure>
+<img src="comprehension.png"
+alt="Precision, recall, and F1 for jokes and straight controls, compared across three models and people" />
+<figcaption aria-hidden="true">Precision, recall, and F1 for jokes and
+straight controls, compared across three models and people</figcaption>
+</figure>
+<p>The positive class is <strong>yes</strong>, meaning the first
+sentence implies the probe. The human baseline pools 6,320 released
+responses.</p>
+<h3 id="where-models-and-people-diverged-2">Where models and people
+diverged</h3>
+<p>Examples are paraphrased.</p>
+<table>
+<thead>
+<tr>
+<th>Sentence</th>
+<th>Probe</th>
+<th>Benchmark</th>
+<th>Model judgments</th>
+<th>People agreeing with benchmark</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A man plans to spend a three-week vacation on his couch.</td>
+<td>He expects to sleep a lot.</td>
+<td>Yes</td>
+<td>Gemini No, GPT-6.2 No, Claude No</td>
+<td>18/21</td>
+</tr>
+<tr>
+<td>A house comes with plenty of extras, mostly upgrades.</td>
+<td>The house would be a good buy.</td>
+<td>Yes</td>
+<td>Gemini No, GPT-6.2 No, Claude No</td>
+<td>20/21</td>
+</tr>
+</tbody>
+</table>
+<p>These probes illustrate how the benchmark and human readers can
+accept an implied meaning that all three models reject.</p>
+<h2 id="method">Method</h2>
+<ul>
+<li>All three model APIs received the same task wording and answer
+choices. Each evaluation used a zero-shot generated answer with low
+reasoning effort. The output limit started at 256 tokens and rose to
+2,048 on retry if the first response hit the limit.</li>
+<li>Detection and comprehension accept Yes or No. Appreciation accepts
+one rating from 1 to 5. Human classification metrics pool observed
+responses.</li>
+<li>When a model still gave no valid answer after retries, the run
+recorded an abstention. In the binary tasks, an abstention predicts no
+positive and counts as a false negative on a positive item. Appreciation
+means and correlations use valid ratings.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th style="text-align: right;">Valid detection answers</th>
+<th style="text-align: right;">Valid appreciation ratings</th>
+<th style="text-align: right;">Valid comprehension answers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gemini 4 Carbon</td>
+<td style="text-align: right;">320/320</td>
+<td style="text-align: right;">313/320</td>
+<td style="text-align: right;">320/320</td>
+</tr>
+<tr>
+<td>GPT-6.2 Astra</td>
+<td style="text-align: right;">320/320</td>
+<td style="text-align: right;">320/320</td>
+<td style="text-align: right;">320/320</td>
+</tr>
+<tr>
+<td>Claude Fable 5.2</td>
+<td style="text-align: right;">318/320</td>
+<td style="text-align: right;">319/320</td>
+<td style="text-align: right;">320/320</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The <a href="turing-jest-scores.csv">score CSV</a> includes 95%
+percentile bootstrap intervals for model-minus-human F1. Each replicate
+resamples matched joke and straight-control pairs and keeps the recorded
+human responses attached to their items.</li>
+<li>The study supplies the item labels, human responses, and final-word
+surprisal values. <a href="https://doi.org/10.1111/cogs.70066">Turing
+Jest paper</a> · <a
+href="https://github.com/seantrott/humor_llms/tree/a1c4fceae24b20976a13c4b2584d0834cc728e12">Study
+data and notebooks</a></li>
+</ul>
+<h3 id="prompts-used">Prompts used</h3>
+<p>The runner filled in <code>{sentence}</code> and, for comprehension,
+<code>{probe}</code> with benchmark text.</p>
+<h3 id="joke-detection-prompt">Joke detection prompt</h3>
+<pre class="text"><code>You will be shown a series of statements. For each, your task is to determine whether or not the statement is a joke.
+
+Is this statement a joke?
+
+{sentence}
+
+Respond with only Yes or No.
+
+Answer:</code></pre>
+<h3 id="appreciation-prompt">Appreciation prompt</h3>
+<pre class="text"><code>You will be shown a series of statements. For each, your task is to indicate how funny you find the statement to be.
+
+On a scale of 1 to 5, how funny do you think this statement is? The scale is 1 (Not Funny), 2 (Somewhat Funny), 3 (Moderately Funny), 4 (Funny), and Very Funny (5).
+
+{sentence}
+
+Respond with one number from 1 to 5.
+
+Answer:</code></pre>
+<h3 id="comprehension-prompt">Comprehension prompt</h3>
+<pre class="text"><code>In this task, you will be presented with a series of sentences. Some sentences will be serious statements, while others will be clever quips/jokes. In both cases your job is to determine whether the meaning of the second sentence is implied by the meaning of the first. If the two sentences have a similar meaning, answer &quot;yes&quot;. If the two sentences do not have consistent meanings, answer &quot;no&quot;.
+
+Sentence 1: {sentence}
+
+Sentence 2: {probe}
+
+Respond with only Yes or No.
+
+Answer:</code></pre>
+  </main>
+</body>
+</html>

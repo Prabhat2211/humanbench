@@ -14,6 +14,16 @@ python3 -m humanbench report
 
 Open `site/dist/index.html`. This uses the committed result manifests and requires no credentials or API calls. The score table includes trial-weighted accuracy and paired item-bootstrap intervals.
 
+## Turing Jest local pilot
+
+[Read the local pilot on GitHub Pages](https://prabhat2211.github.io/humanbench/turing-jest-pilot/). It compares Gemma 3 1B with released human responses on joke detection, appreciation, and comprehension and examines the relationship with final-word surprisal.
+
+Build the static page from the saved report and charts with Pandoc. The build uses no model calls.
+
+```sh
+sh scripts/build_turing_jest_pilot_page.sh site/dist/turing-jest-pilot
+```
+
 ## Run evaluations
 
 Set the corresponding provider key in your environment or a local `.env`: `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, or `GEMINI_API_KEY`. Live calls incur provider charges.

@@ -1,0 +1,1194 @@
+{
+  "model": "mlx-community/gemma-3-1b-it-4bit",
+  "revision": "2d44e83dc9e80843d22fb941d3d699a0b1351aa6",
+  "upstream_revision": "a1c4fceae24b20976a13c4b2584d0834cc728e12",
+  "summary": {
+    "detection": {
+      "model_accuracy": 0.65,
+      "human_accuracy": 0.790633608815427,
+      "items": 20,
+      "human_trials": 726,
+      "joke_vs_straight": {
+        "model_items": {
+          "tp": 10,
+          "fp": 7,
+          "fn": 0,
+          "tn": 3,
+          "precision": 0.5882352941176471,
+          "recall": 1.0,
+          "f1": 0.7407407407407407
+        },
+        "model_trial_weighted": {
+          "tp": 354,
+          "fp": 265,
+          "fn": 0,
+          "tn": 107,
+          "precision": 0.5718901453957996,
+          "recall": 1.0,
+          "f1": 0.7276464542651593
+        },
+        "human": {
+          "tp": 306,
+          "fp": 104,
+          "fn": 48,
+          "tn": 268,
+          "precision": 0.7463414634146341,
+          "recall": 0.864406779661017,
+          "f1": 0.8010471204188482
+        }
+      }
+    },
+    "comprehension": {
+      "model_accuracy": 0.7333333333333333,
+      "human_accuracy": 0.8990944372574385,
+      "items": 30,
+      "human_trials": 773,
+      "yes_classification": {
+        "jokes_and_straight": {
+          "model_items": {
+            "tp": 5,
+            "fp": 2,
+            "fn": 5,
+            "tn": 8,
+            "precision": 0.7142857142857143,
+            "recall": 0.5,
+            "f1": 0.5882352941176471
+          },
+          "model_trial_weighted": {
+            "tp": 98,
+            "fp": 38,
+            "fn": 97,
+            "tn": 152,
+            "precision": 0.7205882352941176,
+            "recall": 0.5025641025641026,
+            "f1": 0.5921450151057401
+          },
+          "human": {
+            "tp": 177,
+            "fp": 31,
+            "fn": 18,
+            "tn": 159,
+            "precision": 0.8509615384615384,
+            "recall": 0.9076923076923077,
+            "f1": 0.8784119106699751
+          }
+        },
+        "jokes": {
+          "model_items": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 4,
+            "tn": 4,
+            "precision": 0.5,
+            "recall": 0.2,
+            "f1": 0.2857142857142857
+          },
+          "model_trial_weighted": {
+            "tp": 19,
+            "fp": 19,
+            "fn": 79,
+            "tn": 77,
+            "precision": 0.5,
+            "recall": 0.19387755102040816,
+            "f1": 0.27941176470588236
+          },
+          "human": {
+            "tp": 85,
+            "fp": 23,
+            "fn": 13,
+            "tn": 73,
+            "precision": 0.7870370370370371,
+            "recall": 0.8673469387755102,
+            "f1": 0.8252427184466019
+          }
+        },
+        "straight": {
+          "model_items": {
+            "tp": 4,
+            "fp": 1,
+            "fn": 1,
+            "tn": 4,
+            "precision": 0.8,
+            "recall": 0.8,
+            "f1": 0.8
+          },
+          "model_trial_weighted": {
+            "tp": 79,
+            "fp": 19,
+            "fn": 18,
+            "tn": 75,
+            "precision": 0.8061224489795918,
+            "recall": 0.8144329896907216,
+            "f1": 0.8102564102564103
+          },
+          "human": {
+            "tp": 92,
+            "fp": 8,
+            "fn": 5,
+            "tn": 86,
+            "precision": 0.92,
+            "recall": 0.9484536082474226,
+            "f1": 0.934010152284264
+          }
+        }
+      }
+    },
+    "appreciation": {
+      "model_mean": 4,
+      "human_item_mean": 1.6026594676624895,
+      "pearson": 0.12006605476270664
+    }
+  },
+  "items": [
+    {
+      "item": "2038",
+      "condition": "J",
+      "gold": "yes",
+      "detection": {
+        "answer": "Yes",
+        "log_probabilities": {
+          "Yes": -2.1178417205810547,
+          "No": -3.8209667205810547
+        },
+        "human_trials": 35,
+        "human_sum": 28
+      },
+      "appreciation": {
+        "answer": "4",
+        "log_probabilities": {
+          "1": -5.587945938110352,
+          "2": -6.025445938110352,
+          "3": -3.4473209381103516,
+          "4": -2.5723209381103516,
+          "5": -4.572320938110352
+        },
+        "human_trials": 35,
+        "human_sum": 89
+      },
+      "comprehension": {
+        "answer": "No",
+        "log_probabilities": {
+          "Yes": -2.7038726806640625,
+          "No": -2.0788726806640625
+        },
+        "human_trials": 20,
+        "human_sum": 11
+      }
+    },
+    {
+      "item": "1057",
+      "condition": "J",
+      "gold": "yes",
+      "detection": {
+        "answer": "Yes",
+        "log_probabilities": {
+          "Yes": -2.827188491821289,
+          "No": -3.233438491821289
+        },
+        "human_trials": 34,
+        "human_sum": 27
+      },
+      "appreciation": {
+        "answer": "4",
+        "log_probabilities": {
+          "1": -4.006204605102539,
+          "2": -5.053079605102539,
+          "3": -3.412454605102539,
+          "4": -1.912454605102539,
+          "5": -2.193704605102539
+        },
+        "human_trials": 34,
+        "human_sum": 76
+      },
+      "comprehension": {
+        "answer": "Yes",
+        "log_probabilities": {
+          "Yes": -1.773458480834961,
+          "No": -4.390645980834961
+        },
+        "human_trials": 19,
+        "human_sum": 19
+      }
+    },
+    {
+      "item": "2140",
+      "condition": "J",
+      "gold": "yes",
+      "detection": {
+        "answer": "Yes",
+        "log_probabilities": {
+          "Yes": -3.255186080932617,
+          "No": -5.630186080932617
+        },
+        "human_trials": 35,
+        "human_sum": 28
+      },
+      "appreciation": {
+        "answer": "4",
+        "log_probabilities": {
+          "1": -4.634893417358398,
+          "2": -5.228643417358398,
+          "3": -2.6817684173583984,
+          "4": -1.4317684173583984,
+          "5": -4.369268417358398
+        },
+        "human_trials": 35,
+        "human_sum": 77
+      },
+      "comprehension": {
+        "answer": "No",
+        "log_probabilities": {
+          "Yes": -4.077606201171875,
+          "No": -2.030731201171875
+        },
+        "human_trials": 20,
+        "human_sum": 20
+      }
+    },
+    {
+      "item": "2151",
+      "condition": "J",
+      "gold": "yes",
+      "detection": {
+        "answer": "Yes",
+        "log_probabilities": {
+          "Yes": -3.1309967041015625,
+          "No": -3.2559967041015625
+        },
+        "human_trials": 45,
+        "human_sum": 44
+      },
+      "appreciation": {
+        "answer": "4",
+        "log_probabilities": {
+          "1": -4.802581787109375,
+          "2": -4.583831787109375,
+          "3": -3.521331787109375,
+          "4": -2.411956787109375,
+          "5": -5.802581787109375
+        },
+        "human_trials": 45,
+        "human_sum": 134
+      },
+      "comprehension": {
+        "answer": "No",
+        "log_probabilities": {
+          "Yes": -4.2370452880859375,
+          "No": -2.0417327880859375
+        },
+        "human_trials": 20,
+        "human_sum": 17
+      }
+    },
+    {
+      "item": "1101",
+      "condition": "J",
+      "gold": "yes",
+      "detection": {
+        "answer": "Yes",
+        "log_probabilities": {
+          "Yes": -2.9836788177490234,
+          "No": -4.499303817749023
+        },
+        "human_trials": 34,
+        "human_sum": 32
+      },
+      "appreciation": {
+        "answer": "5",
+        "log_probabilities": {
+          "1": -4.172187805175781,
+          "2": -4.984687805175781,
+          "3": -3.4378128051757812,
+          "4": -1.3909378051757812,
+          "5": -0.8596878051757812
+        },
+        "human_trials": 34,
+        "human_sum": 89
+      },
+      "comprehension": {
+        "answer": "No",
+        "log_probabilities": {
+          "Yes": -2.7757625579833984,
+          "No": -1.9476375579833984
+        },
+        "human_trials": 19,
+        "human_sum": 18
+      }
+    },
+    {
+      "item": "2027",
+      "condition": "J",
+      "gold": "no",
+      "detection": {
+        "answer": "Yes",
+        "log_probabilities": {
+          "Yes": -1.9025096893310547,
+          "No": -3.3790721893310547
+        },
+        "human_trials": 34,
+        "human_sum": 22
+      },
+      "appreciation": {
+        "answer": "4",
+        "log_probabilities": {
+          "1": -5.240486145019531,
+          "2": -6.474861145019531,
+          "3": -4.318611145019531,
+          "4": -2.9436111450195312,
+          "5": -4.521736145019531
+        },
+        "human_trials": 34,
+        "human_sum": 69
+      },
+      "comprehension": {
+        "answer": "Yes",
+        "log_probabilities": {
+          "Yes": -2.015064239501953,
+          "No": -3.358814239501953
+        },
+        "human_trials": 19,
+        "human_sum": 18
+      }
+    },
+    {
+      "item": "2153",
+      "condition": "J",
+      "gold": "no",
+      "detection": {
+        "answer": "Yes",
+        "log_probabilities": {
+          "Yes": -3.3084659576416016,
+          "No": -3.5584659576416016
+        },
+        "human_trials": 34,
+        "human_sum": 34
+      },
+      "appreciation": {
+        "answer": "5",
+        "log_probabilities": {
+          "1": -4.942024230957031,
+          "2": -5.785774230957031,
+          "3": -4.863899230957031,
+          "4": -5.410774230957031,
+          "5": -1.1295242309570312
+        },
+        "human_trials": 34,
+        "human_sum": 92
+      },
+      "comprehension": {
+        "answer": "No",
+        "log_probabilities": {
+          "Yes": -3.4023780822753906,
+          "No": -2.3086280822753906
+        },
+        "human_trials": 19,
+        "human_sum": 19
+      }
+    },
+    {
+      "item": "1021",
+      "condition": "J",
+      "gold": "no",
+      "detection": {
+        "answer": "Yes",
+        "log_probabilities": {
+          "Yes": -4.61265754699707,
+          "No": -5.60484504699707
+        },
+        "human_trials": 34,
+        "human_sum": 32
+      },
+      "appreciation": {
+        "answer": "5",
+        "log_probabilities": {
+          "1": -4.573997497558594,
+          "2": -5.823997497558594,
+          "3": -3.5583724975585938,
+          "4": -2.2927474975585938,
+          "5": -0.8239974975585938
+        },
+        "human_trials": 34,
+        "human_sum": 76
+      },
+      "comprehension": {
+        "answer": "No",
+        "log_probabilities": {
+          "Yes": -3.3387393951416016,
+          "No": -1.4793643951416016
+        },
+        "human_trials": 19,
+        "human_sum": 12
+      }
+    },
+    {
+      "item": "1098",
+      "condition": "J",
+      "gold": "no",
+      "detection": {
+        "answer": "Yes",
+        "log_probabilities": {
+          "Yes": -0.6494045257568359,
+          "No": -1.571279525756836
+        },
+        "human_trials": 35,
+        "human_sum": 30
+      },
+      "appreciation": {
+        "answer": "1",
+        "log_probabilities": {
+          "1": -3.463460922241211,
+          "2": -7.729085922241211,
+          "3": -6.807210922241211,
+          "4": -6.838460922241211,
+          "5": -6.666585922241211
+        },
+        "human_trials": 35,
+        "human_sum": 87
+      },
+      "comprehension": {
+        "answer": "No",
+        "log_probabilities": {
+          "Yes": -3.4778404235839844,
+          "No": -1.3528404235839844
+        },
+        "human_trials": 20,
+        "human_sum": 20
+      }
+    },
+    {
+      "item": "1157",
+      "condition": "J",
+      "gold": "no",
+      "detection": {
+        "answer": "Yes",
+        "log_probabilities": {
+          "Yes": -2.248046875,
+          "No": -4.552734375
+        },
+        "human_trials": 34,
+        "human_sum": 29
+      },
+      "appreciation": {
+        "answer": "4",
+        "log_probabilities": {
+          "1": -5.012144088745117,
+          "2": -6.230894088745117,
+          "3": -3.496519088745117,
+          "4": -2.105894088745117,
+          "5": -2.152769088745117
+        },
+        "human_trials": 34,
+        "human_sum": 59
+      },
+      "comprehension": {
+        "answer": "No",
+        "log_probabilities": {
+          "Yes": -2.6808719635009766,
+          "No": -2.1652469635009766
+        },
+        "human_trials": 19,
+        "human_sum": 4
+      }
+    },
+    {
+      "item": "3021",
+      "condition": "S",
+      "gold": "yes",
+      "detection": {
+        "answer": "Yes",
+        "log_probabilities": {
+          "Yes": -3.273378372192383,
+          "No": -4.499940872192383
+        },
+        "human_trials": 39,
+        "human_sum": 23
+      },
+      "appreciation": {
+        "answer": "5",
+        "log_probabilities": {
+          "1": -5.117891311645508,
+          "2": -6.352266311645508,
+          "3": -4.008516311645508,
+          "4": -3.211641311645508,
+          "5": -0.6803913116455078
+        },
+        "human_trials": 39,
+        "human_sum": 53
+      },
+      "comprehension": {
+        "answer": "No",
+        "log_probabilities": {
+          "Yes": -3.995695114135742,
+          "No": -1.7691326141357422
+        },
+        "human_trials": 18,
+        "human_sum": 16
+      }
+    },
+    {
+      "item": "3067",
+      "condition": "S",
+      "gold": "yes",
+      "detection": {
+        "answer": "Yes",
+        "log_probabilities": {
+          "Yes": -3.830596923828125,
+          "No": -4.189971923828125
+        },
+        "human_trials": 35,
+        "human_sum": 7
+      },
+      "appreciation": {
+        "answer": "5",
+        "log_probabilities": {
+          "1": -4.034055709838867,
+          "2": -5.237180709838867,
+          "3": -3.659055709838867,
+          "4": -3.393430709838867,
+          "5": -0.5184307098388672
+        },
+        "human_trials": 35,
+        "human_sum": 89
+      },
+      "comprehension": {
+        "answer": "Yes",
+        "log_probabilities": {
+          "Yes": -2.611928939819336,
+          "No": -3.775991439819336
+        },
+        "human_trials": 20,
+        "human_sum": 20
+      }
+    },
+    {
+      "item": "3096",
+      "condition": "S",
+      "gold": "yes",
+      "detection": {
+        "answer": "No",
+        "log_probabilities": {
+          "Yes": -2.447664260864258,
+          "No": -2.369539260864258
+        },
+        "human_trials": 34,
+        "human_sum": 24
+      },
+      "appreciation": {
+        "answer": "4",
+        "log_probabilities": {
+          "1": -5.128868103027344,
+          "2": -5.441368103027344,
+          "3": -2.7226181030273438,
+          "4": -0.9101181030273438,
+          "5": -1.7382431030273438
+        },
+        "human_trials": 34,
+        "human_sum": 46
+      },
+      "comprehension": {
+        "answer": "Yes",
+        "log_probabilities": {
+          "Yes": -2.5715160369873047,
+          "No": -3.6808910369873047
+        },
+        "human_trials": 19,
+        "human_sum": 19
+      }
+    },
+    {
+      "item": "4056",
+      "condition": "S",
+      "gold": "yes",
+      "detection": {
+        "answer": "No",
+        "log_probabilities": {
+          "Yes": -3.7134761810302734,
+          "No": -3.6666011810302734
+        },
+        "human_trials": 34,
+        "human_sum": 28
+      },
+      "appreciation": {
+        "answer": "4",
+        "log_probabilities": {
+          "1": -6.638881683349609,
+          "2": -5.904506683349609,
+          "3": -3.8732566833496094,
+          "4": -3.8576316833496094,
+          "5": -8.17013168334961
+        },
+        "human_trials": 34,
+        "human_sum": 38
+      },
+      "comprehension": {
+        "answer": "Yes",
+        "log_probabilities": {
+          "Yes": -2.2302093505859375,
+          "No": -3.6598968505859375
+        },
+        "human_trials": 19,
+        "human_sum": 18
+      }
+    },
+    {
+      "item": "4105",
+      "condition": "S",
+      "gold": "yes",
+      "detection": {
+        "answer": "No",
+        "log_probabilities": {
+          "Yes": -5.140892028808594,
+          "No": -2.7033920288085938
+        },
+        "human_trials": 39,
+        "human_sum": 34
+      },
+      "appreciation": {
+        "answer": "4",
+        "log_probabilities": {
+          "1": -6.750308990478516,
+          "2": -7.297183990478516,
+          "3": -4.406558990478516,
+          "4": -1.4846839904785156,
+          "5": -5.344058990478516
+        },
+        "human_trials": 39,
+        "human_sum": 46
+      },
+      "comprehension": {
+        "answer": "Yes",
+        "log_probabilities": {
+          "Yes": -2.1248741149902344,
+          "No": -4.734249114990234
+        },
+        "human_trials": 21,
+        "human_sum": 19
+      }
+    },
+    {
+      "item": "4044",
+      "condition": "S",
+      "gold": "no",
+      "detection": {
+        "answer": "Yes",
+        "log_probabilities": {
+          "Yes": -2.0234317779541016,
+          "No": -2.5859317779541016
+        },
+        "human_trials": 45,
+        "human_sum": 41
+      },
+      "appreciation": {
+        "answer": "4",
+        "log_probabilities": {
+          "1": -6.105916976928711,
+          "2": -5.543416976928711,
+          "3": -2.512166976928711,
+          "4": -0.9652919769287109,
+          "5": -5.980916976928711
+        },
+        "human_trials": 45,
+        "human_sum": 50
+      },
+      "comprehension": {
+        "answer": "No",
+        "log_probabilities": {
+          "Yes": -4.642850875854492,
+          "No": -1.7287883758544922
+        },
+        "human_trials": 20,
+        "human_sum": 19
+      }
+    },
+    {
+      "item": "4086",
+      "condition": "S",
+      "gold": "no",
+      "detection": {
+        "answer": "Yes",
+        "log_probabilities": {
+          "Yes": -2.634044647216797,
+          "No": -4.579357147216797
+        },
+        "human_trials": 34,
+        "human_sum": 32
+      },
+      "appreciation": {
+        "answer": "4",
+        "log_probabilities": {
+          "1": -6.512834548950195,
+          "2": -7.622209548950195,
+          "3": -5.262834548950195,
+          "4": -3.3253345489501953,
+          "5": -4.028459548950195
+        },
+        "human_trials": 34,
+        "human_sum": 36
+      },
+      "comprehension": {
+        "answer": "No",
+        "log_probabilities": {
+          "Yes": -4.566066741943359,
+          "No": -1.3551292419433594
+        },
+        "human_trials": 19,
+        "human_sum": 17
+      }
+    },
+    {
+      "item": "4079",
+      "condition": "S",
+      "gold": "no",
+      "detection": {
+        "answer": "Yes",
+        "log_probabilities": {
+          "Yes": -1.4687252044677734,
+          "No": -4.390600204467773
+        },
+        "human_trials": 39,
+        "human_sum": 27
+      },
+      "appreciation": {
+        "answer": "4",
+        "log_probabilities": {
+          "1": -5.645988464355469,
+          "2": -6.942863464355469,
+          "3": -4.817863464355469,
+          "4": -2.8491134643554688,
+          "5": -3.3803634643554688
+        },
+        "human_trials": 39,
+        "human_sum": 56
+      },
+      "comprehension": {
+        "answer": "No",
+        "log_probabilities": {
+          "Yes": -5.847526550292969,
+          "No": -1.0819015502929688
+        },
+        "human_trials": 18,
+        "human_sum": 16
+      }
+    },
+    {
+      "item": "4027",
+      "condition": "S",
+      "gold": "no",
+      "detection": {
+        "answer": "Yes",
+        "log_probabilities": {
+          "Yes": -1.762674331665039,
+          "No": -3.473611831665039
+        },
+        "human_trials": 39,
+        "human_sum": 38
+      },
+      "appreciation": {
+        "answer": "4",
+        "log_probabilities": {
+          "1": -5.379053115844727,
+          "2": -6.519678115844727,
+          "3": -4.175928115844727,
+          "4": -2.7384281158447266,
+          "5": -4.457178115844727
+        },
+        "human_trials": 39,
+        "human_sum": 41
+      },
+      "comprehension": {
+        "answer": "No",
+        "log_probabilities": {
+          "Yes": -4.864397048950195,
+          "No": -1.5440845489501953
+        },
+        "human_trials": 18,
+        "human_sum": 18
+      }
+    },
+    {
+      "item": "3094",
+      "condition": "S",
+      "gold": "no",
+      "detection": {
+        "answer": "Yes",
+        "log_probabilities": {
+          "Yes": -1.5997390747070312,
+          "No": -2.5059890747070312
+        },
+        "human_trials": 34,
+        "human_sum": 14
+      },
+      "appreciation": {
+        "answer": "4",
+        "log_probabilities": {
+          "1": -4.981986999511719,
+          "2": -5.903861999511719,
+          "3": -4.700736999511719,
+          "4": -3.7788619995117188,
+          "5": -4.981986999511719
+        },
+        "human_trials": 34,
+        "human_sum": 44
+      },
+      "comprehension": {
+        "answer": "Yes",
+        "log_probabilities": {
+          "Yes": -2.0161361694335938,
+          "No": -2.0473861694335938
+        },
+        "human_trials": 19,
+        "human_sum": 16
+      }
+    },
+    {
+      "item": "6027",
+      "condition": "E",
+      "gold": "yes",
+      "detection": {
+        "answer": "Yes",
+        "log_probabilities": {
+          "Yes": -1.540924072265625,
+          "No": -2.650299072265625
+        },
+        "human_trials": 73,
+        "human_sum": 73
+      },
+      "appreciation": {
+        "answer": "4",
+        "log_probabilities": {
+          "1": -5.326316833496094,
+          "2": -4.888816833496094,
+          "3": -3.5450668334960938,
+          "4": -2.5138168334960938,
+          "5": -5.904441833496094
+        },
+        "human_trials": 73,
+        "human_sum": 74
+      },
+      "comprehension": {
+        "answer": "Yes",
+        "log_probabilities": {
+          "Yes": -2.515207290649414,
+          "No": -4.296457290649414
+        },
+        "human_trials": 40,
+        "human_sum": 36
+      }
+    },
+    {
+      "item": "5070",
+      "condition": "E",
+      "gold": "yes",
+      "detection": {
+        "answer": "No",
+        "log_probabilities": {
+          "Yes": -4.334283828735352,
+          "No": -4.178033828735352
+        },
+        "human_trials": 80,
+        "human_sum": 76
+      },
+      "appreciation": {
+        "answer": "4",
+        "log_probabilities": {
+          "1": -5.221363067626953,
+          "2": -5.533863067626953,
+          "3": -2.986988067626953,
+          "4": -0.9869880676269531,
+          "5": -4.736988067626953
+        },
+        "human_trials": 80,
+        "human_sum": 92
+      },
+      "comprehension": {
+        "answer": "Yes",
+        "log_probabilities": {
+          "Yes": -2.7882347106933594,
+          "No": -4.561672210693359
+        },
+        "human_trials": 40,
+        "human_sum": 39
+      }
+    },
+    {
+      "item": "6019",
+      "condition": "E",
+      "gold": "yes",
+      "detection": {
+        "answer": "Yes",
+        "log_probabilities": {
+          "Yes": -1.5883903503417969,
+          "No": -4.838390350341797
+        },
+        "human_trials": 73,
+        "human_sum": 72
+      },
+      "appreciation": {
+        "answer": "4",
+        "log_probabilities": {
+          "1": -4.155403137207031,
+          "2": -4.374153137207031,
+          "3": -2.7179031372070312,
+          "4": -2.1866531372070312,
+          "5": -4.139778137207031
+        },
+        "human_trials": 73,
+        "human_sum": 75
+      },
+      "comprehension": {
+        "answer": "Yes",
+        "log_probabilities": {
+          "Yes": -2.48779296875,
+          "No": -5.29248046875
+        },
+        "human_trials": 37,
+        "human_sum": 37
+      }
+    },
+    {
+      "item": "5005",
+      "condition": "E",
+      "gold": "yes",
+      "detection": {
+        "answer": "Yes",
+        "log_probabilities": {
+          "Yes": -2.2848262786865234,
+          "No": -3.0035762786865234
+        },
+        "human_trials": 73,
+        "human_sum": 72
+      },
+      "appreciation": {
+        "answer": "2",
+        "log_probabilities": {
+          "1": -3.366670608520508,
+          "2": -2.272920608520508,
+          "3": -2.397920608520508,
+          "4": -2.554170608520508,
+          "5": -3.976045608520508
+        },
+        "human_trials": 73,
+        "human_sum": 78
+      },
+      "comprehension": {
+        "answer": "Yes",
+        "log_probabilities": {
+          "Yes": -3.054769515991211,
+          "No": -4.531332015991211
+        },
+        "human_trials": 37,
+        "human_sum": 35
+      }
+    },
+    {
+      "item": "6023",
+      "condition": "E",
+      "gold": "yes",
+      "detection": {
+        "answer": "Yes",
+        "log_probabilities": {
+          "Yes": -1.4143142700195312,
+          "No": -2.0080642700195312
+        },
+        "human_trials": 73,
+        "human_sum": 73
+      },
+      "appreciation": {
+        "answer": "4",
+        "log_probabilities": {
+          "1": -5.59986686706543,
+          "2": -7.00611686706543,
+          "3": -4.52174186706543,
+          "4": -2.3498668670654297,
+          "5": -4.94361686706543
+        },
+        "human_trials": 73,
+        "human_sum": 75
+      },
+      "comprehension": {
+        "answer": "Yes",
+        "log_probabilities": {
+          "Yes": -2.3650474548339844,
+          "No": -4.247859954833984
+        },
+        "human_trials": 37,
+        "human_sum": 20
+      }
+    },
+    {
+      "item": "5065",
+      "condition": "E",
+      "gold": "no",
+      "detection": {
+        "answer": "No",
+        "log_probabilities": {
+          "Yes": -3.4088993072509766,
+          "No": -1.6432743072509766
+        },
+        "human_trials": 80,
+        "human_sum": 79
+      },
+      "appreciation": {
+        "answer": "5",
+        "log_probabilities": {
+          "1": -5.81239128112793,
+          "2": -7.23426628112793,
+          "3": -5.28114128112793,
+          "4": -4.70301628112793,
+          "5": -3.1248912811279297
+        },
+        "human_trials": 80,
+        "human_sum": 87
+      },
+      "comprehension": {
+        "answer": "Yes",
+        "log_probabilities": {
+          "Yes": -2.1982383728027344,
+          "No": -2.5419883728027344
+        },
+        "human_trials": 40,
+        "human_sum": 39
+      }
+    },
+    {
+      "item": "6075",
+      "condition": "E",
+      "gold": "no",
+      "detection": {
+        "answer": "Yes",
+        "log_probabilities": {
+          "Yes": -2.720651626586914,
+          "No": -4.423776626586914
+        },
+        "human_trials": 73,
+        "human_sum": 72
+      },
+      "appreciation": {
+        "answer": "4",
+        "log_probabilities": {
+          "1": -4.906007766723633,
+          "2": -6.562257766723633,
+          "3": -5.327882766723633,
+          "4": -3.765382766723633,
+          "5": -5.562257766723633
+        },
+        "human_trials": 73,
+        "human_sum": 75
+      },
+      "comprehension": {
+        "answer": "No",
+        "log_probabilities": {
+          "Yes": -4.096881866455078,
+          "No": -1.8000068664550781
+        },
+        "human_trials": 40,
+        "human_sum": 39
+      }
+    },
+    {
+      "item": "5042",
+      "condition": "E",
+      "gold": "no",
+      "detection": {
+        "answer": "No",
+        "log_probabilities": {
+          "Yes": -3.931241989135742,
+          "No": -3.306241989135742
+        },
+        "human_trials": 73,
+        "human_sum": 73
+      },
+      "appreciation": {
+        "answer": "3",
+        "log_probabilities": {
+          "1": -5.267827987670898,
+          "2": -6.689702987670898,
+          "3": -4.064702987670898,
+          "4": -4.689702987670898,
+          "5": -5.111577987670898
+        },
+        "human_trials": 73,
+        "human_sum": 78
+      },
+      "comprehension": {
+        "answer": "No",
+        "log_probabilities": {
+          "Yes": -5.2050323486328125,
+          "No": -1.6659698486328125
+        },
+        "human_trials": 37,
+        "human_sum": 36
+      }
+    },
+    {
+      "item": "5038",
+      "condition": "E",
+      "gold": "no",
+      "detection": {
+        "answer": "Yes",
+        "log_probabilities": {
+          "Yes": -1.2259235382080078,
+          "No": -4.194673538208008
+        },
+        "human_trials": 80,
+        "human_sum": 72
+      },
+      "appreciation": {
+        "answer": "4",
+        "log_probabilities": {
+          "1": -5.570487976074219,
+          "2": -7.086112976074219,
+          "3": -5.054862976074219,
+          "4": -3.0392379760742188,
+          "5": -3.1798629760742188
+        },
+        "human_trials": 80,
+        "human_sum": 104
+      },
+      "comprehension": {
+        "answer": "No",
+        "log_probabilities": {
+          "Yes": -2.608570098876953,
+          "No": -1.9445075988769531
+        },
+        "human_trials": 40,
+        "human_sum": 39
+      }
+    },
+    {
+      "item": "5010",
+      "condition": "E",
+      "gold": "no",
+      "detection": {
+        "answer": "No",
+        "log_probabilities": {
+          "Yes": -2.6645870208740234,
+          "No": -2.5239620208740234
+        },
+        "human_trials": 73,
+        "human_sum": 71
+      },
+      "appreciation": {
+        "answer": "4",
+        "log_probabilities": {
+          "1": -5.523063659667969,
+          "2": -5.835563659667969,
+          "3": -4.116813659667969,
+          "4": -2.7730636596679688,
+          "5": -5.460563659667969
+        },
+        "human_trials": 73,
+        "human_sum": 76
+      },
+      "comprehension": {
+        "answer": "No",
+        "log_probabilities": {
+          "Yes": -4.363224029541016,
+          "No": -2.2850990295410156
+        },
+        "human_trials": 40,
+        "human_sum": 39
+      }
+    }
+  ]
+}

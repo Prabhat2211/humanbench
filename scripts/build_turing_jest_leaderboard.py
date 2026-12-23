@@ -190,7 +190,7 @@ def calculate_scores(cards, answers):
 
 def write_csv(output, scores, intervals):
     with (output / "turing-jest-scores.csv").open("w", newline="") as stream:
-        writer = csv.writer(stream)
+        writer = csv.writer(stream, lineterminator="\n")
         writer.writerow(("task", "condition", "model_or_baseline", *METRICS,
                          "f1_vs_people", "f1_difference_ci_lower", "f1_difference_ci_upper"))
         for (task, group, source), values in scores.items():
